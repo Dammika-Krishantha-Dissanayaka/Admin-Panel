@@ -884,7 +884,7 @@
                 margin: 55px 10px;
             }
         }
-    
+
         /* ===== ALL-IN-ONE ADMIN MODULES ===== */
         .module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
         .input-field{margin-bottom:14px}
@@ -916,7 +916,7 @@
         .expiry-today{color:var(--danger);font-weight:800}.expiry-soon{color:var(--warning);font-weight:800}
         @media(max-width:760px){.module-grid{grid-template-columns:1fr}.module-row,.winner-card{align-items:flex-start;flex-direction:column}.module-actions{width:100%}.module-actions button{flex:1}}
 
-    
+
 /* ==================== POLISHED ACTION BUTTONS ==================== */
 .main-content .btn,
 .main-content .btn-primary,
@@ -1199,8 +1199,26 @@
         .admin-status { margin-block: 10px; color: var(--text-secondary); min-height: 1.4em; }
         .admin-status[data-error="true"] { color: var(--danger); }
         [data-theme="light"] .admin-status[data-error="true"] { color: #a1263e; }
-        .admin-layout .btn-outline { border: 1px solid var(--border); color: var(--text); }
-        .admin-layout .btn-outline:hover { background: var(--bg); }
+        :root {
+            --secondary-button-bg: #223253;
+            --secondary-button-hover: #2c416a;
+            --secondary-button-text: #f1f5ff;
+            --secondary-button-border: #61749a;
+        }
+        [data-theme="light"] {
+            --secondary-button-bg: #e7edf8;
+            --secondary-button-hover: #d9e4f7;
+            --secondary-button-text: #172a50;
+            --secondary-button-border: #8195b7;
+        }
+        .main-content :is(.btn, .btn-sm):not(.btn-primary, .btn-success, .btn-danger, .btn-warning, .btn-info, .btn-white) {
+            background: var(--secondary-button-bg);
+            color: var(--secondary-button-text);
+            border: 1px solid var(--secondary-button-border);
+        }
+        .main-content :is(.btn, .btn-sm):not(.btn-primary, .btn-success, .btn-danger, .btn-warning, .btn-info, .btn-white):hover {
+            background: var(--secondary-button-hover);
+        }
         .admin-layout a { color: var(--primary); }
         .admin-layout [hidden] { display: none !important; }
         .admin-layout tr[hidden] { display: none; }
