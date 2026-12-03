@@ -1105,6 +1105,151 @@
             line-height: 1.5;
         }
 
+
+        :root {
+            --primary: #3859d4;
+            --primary-dark: #2847bd;
+            --sidebar: #14213c;
+        }
+        [data-theme="light"] {
+            --bg: #f2f5fa;
+            --primary: #3657c8;
+            --text: #15213a;
+            --text-secondary: #495a76;
+            --warning: #946000;
+            --sidebar: #14213c;
+        }
+        [data-theme="dark"] { --sidebar: #101b31; }
+        body { background-image: none; }
+        .main-content { max-width: 1680px; margin-inline: auto; padding: 24px; }
+        .top-bar {
+            padding: 14px 18px;
+            border-radius: 14px;
+            box-shadow: 0 3px 18px #111e3410;
+            margin-bottom: 18px;
+        }
+        .top-bar h1 { font-size: clamp(17px, 2.2vw, 24px); background: none; -webkit-text-fill-color: currentColor; }
+        .brand-logo-small { border-radius: 10px; }
+        .workspace-brand { display: block; color: var(--text-secondary); font-size: 11px; font-weight: 700; letter-spacing: .05em; }
+        #dashboardContent { grid-template-columns: 225px minmax(0, 1fr); align-items: start; gap: 22px; }
+        #dashboardContent > .tab-content { min-width: 0; }
+        #mainTabs {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 2px;
+            position: sticky;
+            top: 16px;
+            max-height: calc(100vh - 32px);
+            overflow: auto;
+            margin: 0;
+            padding: 11px;
+            background: var(--sidebar);
+            border-radius: 14px;
+        }
+        .nav-group { color: #acbce1; font-size: 11px; font-weight: 750; padding: 11px 9px 5px; }
+        #mainTabs .main-tab {
+            width: 100%;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 13px;
+            padding: 9px 8px;
+            min-height: 38px;
+            color: #dfe8ff;
+            background: transparent;
+        }
+        #mainTabs .main-tab i { flex: 0 0 17px; text-align: center; }
+        #mainTabs .main-tab:hover { background: #ffffff18; transform: none; }
+        #mainTabs .main-tab.active { background: #3859d4; box-shadow: none; color: white; }
+        .section-navigation { display: none; }
+        button:focus-visible, [role="button"]:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+        .admin-heading { margin-bottom: 15px; }
+        .admin-heading h2 { font-size: clamp(21px, 3vw, 30px); margin-bottom: 4px; }
+        .admin-heading p { color: var(--text-secondary); max-width: 72ch; line-height: 1.55; }
+        .admin-toolbar, .admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .admin-toolbar { margin-block: 13px; }
+        .admin-toolbar input { flex: 1 1 210px; }
+        .admin-form, .admin-table { border: 1px solid var(--border); background: var(--card-bg); border-radius: 14px; padding: 16px; }
+        .admin-table { padding: 0; overflow: auto; }
+        .admin-form h3 { margin-bottom: 12px; }
+        .admin-form + .admin-table { margin-top: 14px; }
+        .admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+        .admin-grid label, .admin-layout .admin-label { display: grid; gap: 5px; font-weight: 650; font-size: 13px; align-content: start; }
+        .admin-grid .admin-wide { grid-column: 1 / -1; }
+        .admin-grid .admin-check { display: flex; flex-direction: row; align-items: center; min-height: 36px; }
+        .admin-grid textarea { resize: vertical; }
+        .admin-layout input:not([type="checkbox"]), .admin-layout select, .admin-layout textarea, .payment-duration {
+            min-width: 0;
+            padding: 9px 10px;
+            min-height: 39px;
+            color: var(--text);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font: inherit;
+        }
+        .admin-layout .admin-actions { margin-top: 12px; }
+        .admin-layout td .admin-actions, .payment-card .admin-actions { margin-top: 0; }
+        .admin-layout button, .admin-layout .btn { min-height: 36px; }
+        .admin-layout td, .admin-layout th { white-space: normal; overflow-wrap: anywhere; }
+        .admin-layout td:last-child { min-width: 110px; }
+        .admin-status { margin-block: 10px; color: var(--text-secondary); min-height: 1.4em; }
+        .admin-status[data-error="true"] { color: var(--danger); }
+        [data-theme="light"] .admin-status[data-error="true"] { color: #a1263e; }
+        .admin-layout .btn-outline { border: 1px solid var(--border); color: var(--text); }
+        .admin-layout .btn-outline:hover { background: var(--bg); }
+        .admin-layout a { color: var(--primary); }
+        .admin-layout [hidden] { display: none !important; }
+        .admin-layout tr[hidden] { display: none; }
+        .admin-utilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+        .admin-utilities > * { min-width: 0; }
+        .chart-card, .table-container, .login-box { box-shadow: 0 4px 16px #111e340d; border-radius: 14px; }
+        .menu-card { border-radius: 14px; box-shadow: 0 6px 16px #111e3422; }
+        .top-bar .logout-btn { display: none; }
+        body.admin-signed-in .logout-btn { display: inline-block; }
+        .dashboard-status { margin-bottom: 10px; }
+        @media (max-width: 920px) {
+            #dashboardContent { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+            #mainTabs { display: none; }
+            .section-navigation {
+                display: flex;
+                gap: 9px;
+                align-items: center;
+                color: var(--text-secondary);
+                font-size: 13px;
+                font-weight: 700;
+            }
+            .section-navigation select {
+                width: 100%;
+                min-height: 43px;
+                color: var(--text);
+                background: var(--card-bg);
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                padding-inline: 8px;
+                font: inherit;
+            }
+        }
+        @media (max-width: 600px) {
+            .main-content { padding: 12px; }
+            .admin-grid, .admin-utilities { grid-template-columns: minmax(0, 1fr); }
+            .admin-form { padding: 12px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+        }
+
+        [hidden] { display: none !important; }
+        .admin-dialog { margin: auto; width: min(650px, calc(100% - 24px)); max-height: 90vh; color: var(--text); background: var(--card-bg); border: 1px solid var(--border); border-radius: 15px; }
+        .admin-dialog::backdrop { background: #070e20a0; }
+        .admin-editor-actions { margin-bottom: 12px; }
+        .admin-activity { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 12px 0 20px; }
+        .admin-activity div { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid var(--border); background: var(--card-bg); border-radius: 10px; }
+        .admin-activity strong { font-size: 23px; }
+        .admin-activity span { font-size: 12px; color: var(--text-secondary); }
 </style>
 </head>
 <body>
@@ -1114,66 +1259,91 @@
             <div class="top-bar">
                 <div class="top-bar-left">
                     <img class="brand-logo-small" src="https://firebasestorage.googleapis.com/v0/b/krishanlotterysystem.firebasestorage.app/o/logo%2Flogo_main%20(2).png?alt=media&token=3798585d-5d83-465f-b509-712a9fb6e5ca" alt="Krishan Lottery System Logo">
-                    <h1 id="pageTitle">Dashboard</h1>
+                    <div><span class="workspace-brand">Krishan Lottery System</span><h1 id="pageTitle">Admin sign-in</h1></div>
                 </div>
                 <div class="top-bar-actions">
-                    <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
-                    <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    <button class="theme-toggle" type="button" aria-label="Toggle color theme" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+                    <button class="logout-btn" type="button" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
                 </div>
             </div>
 
             <!-- LOGIN SECTION -->
-            <div id="loginSection" class="login-box">
-                <h2 style="text-align:center; margin-bottom:20px;">Admin Login</h2>
-                <input type="email" id="adminEmail" placeholder="admin@lottery.com" value="admin@lottery.com">
-                <input type="password" id="adminPassword" placeholder="Password">
-                <button class="btn" style="background: var(--primary); color: white;" onclick="adminLogin()">Login</button>
-                <div id="loginMsg" style="margin-top:16px; text-align:center;"></div>
-            </div>
+            <form id="loginSection" class="login-box" hidden>
+                <h2>Admin sign-in</h2>
+                <label for="adminEmail">Email address</label>
+                <input type="email" id="adminEmail" autocomplete="username" required>
+                <label for="adminPassword">Password</label>
+                <input type="password" id="adminPassword" autocomplete="current-password" required>
+                <button type="submit" class="btn btn-primary">Sign in</button>
+                <p id="loginMsg" class="admin-status" role="status" aria-live="polite"></p>
+            </form>
 
             <!-- DASHBOARD CONTENT -->
             <div id="dashboardContent" style="display:none;">
-                <!-- MAIN TABS (Horizontal) -->
-                <div class="main-tabs" id="mainTabs">
-                    <button class="main-tab active" data-tab="dashboard"><i class="fas fa-chart-line"></i> Dashboard</button>
-                    <button class="main-tab" data-tab="payments"><i class="fas fa-credit-card"></i> Payments</button>
-                    <button class="main-tab" data-tab="users"><i class="fas fa-users"></i> Users</button>
-                    <button class="main-tab" data-tab="active"><i class="fas fa-check-circle"></i> Active Users</button>
-                    <button class="main-tab" data-tab="resultsUpload"><i class="fas fa-cloud-upload-alt"></i> Upload Results</button>
-                    <button class="main-tab" data-tab="qrResults"><i class="fas fa-qrcode"></i> QR Results Entry</button>
-                    <button class="main-tab" data-tab="winningNumbers"><i class="fas fa-search"></i> ජය අංක පරීක්ෂාව</button>
-                    <button class="main-tab" data-tab="jackpots"><i class="fas fa-coins"></i> Jackpots & Mahajana</button>
-                    <button class="main-tab" data-tab="announcements"><i class="fas fa-bullhorn"></i> Special Announcement</button>
-                    <button class="main-tab" data-tab="specialImage"><i class="fas fa-image"></i> Special Image</button>
-                    <button class="main-tab" data-tab="majorWins"><i class="fas fa-trophy"></i> Major Wins / Winners</button>
-                    <button class="main-tab" data-tab="addWinner"><i class="fas fa-crown"></i> Add Winner / Super Jackpot</button>
-                    <button class="main-tab" data-tab="assistants"><i class="fas fa-user-shield"></i> Assistants & Trust</button>
-                    <button class="main-tab" data-tab="feedback"><i class="fas fa-comments"></i> Feedback</button>
-                    <button class="main-tab" data-tab="settings"><i class="fas fa-sliders-h"></i> System Settings</button>
-                </div>
+                <label class="section-navigation" for="sectionSelect">Section
+                    <select id="sectionSelect">
+                        <optgroup label="Overview"><option value="dashboard">Overview</option></optgroup>
+                        <optgroup label="Accounts"><option value="payments">Payments</option><option value="users">Users</option><option value="active">Active users</option><option value="agents">Agents</option><option value="luckyAgents">Lucky agents</option><option value="assistants">Assistants &amp; trust</option></optgroup>
+                        <optgroup label="Lottery operations"><option value="resultsUpload">Result files</option><option value="qrResults">Draw results</option><option value="winningNumbers">Winning number lookup</option><option value="publishing">Mahajana &amp; Lagna</option><option value="jackpots">Jackpots</option><option value="lotteries">Lottery catalogue</option><option value="parser">QR parser rules</option><option value="prizePdfs">Prize PDFs</option><option value="resultLogs">Result access logs</option></optgroup>
+                        <optgroup label="Publishing"><option value="announcements">Announcements</option><option value="specialImage">Special image</option><option value="majorWins">Major wins</option><option value="addWinner">Add winner / Jackpot</option><option value="videos">Videos</option><option value="feedback">Feedback</option></optgroup>
+                        <optgroup label="System"><option value="settings">App settings</option></optgroup>
+                    </select>
+                </label>
+                <nav class="main-tabs" id="mainTabs" aria-label="Admin sections">
+                    <div class="nav-group">Overview</div>
+                    <button type="button" class="main-tab" data-tab="dashboard"><i class="fas fa-chart-line" aria-hidden="true"></i>Overview</button>
+                    <div class="nav-group">Accounts</div>
+                    <button type="button" class="main-tab" data-tab="payments"><i class="fas fa-credit-card" aria-hidden="true"></i>Payments</button>
+                    <button type="button" class="main-tab" data-tab="users"><i class="fas fa-users" aria-hidden="true"></i>Users</button>
+                    <button type="button" class="main-tab" data-tab="active"><i class="fas fa-circle-check" aria-hidden="true"></i>Active users</button>
+                    <button type="button" class="main-tab" data-tab="agents"><i class="fas fa-store" aria-hidden="true"></i>Agents</button>
+                    <button type="button" class="main-tab" data-tab="luckyAgents"><i class="fas fa-ranking-star" aria-hidden="true"></i>Lucky agents</button>
+                    <button type="button" class="main-tab" data-tab="assistants"><i class="fas fa-user-shield" aria-hidden="true"></i>Assistants &amp; trust</button>
+                    <div class="nav-group">Lottery operations</div>
+                    <button type="button" class="main-tab" data-tab="resultsUpload"><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i>Result files</button>
+                    <button type="button" class="main-tab" data-tab="qrResults"><i class="fas fa-qrcode" aria-hidden="true"></i>Draw results</button>
+                    <button type="button" class="main-tab" data-tab="winningNumbers"><i class="fas fa-magnifying-glass" aria-hidden="true"></i>Winning number lookup</button>
+                    <button type="button" class="main-tab" data-tab="publishing"><i class="fas fa-calendar-check" aria-hidden="true"></i>Mahajana &amp; Lagna</button>
+                    <button type="button" class="main-tab" data-tab="jackpots"><i class="fas fa-coins" aria-hidden="true"></i>Jackpots</button>
+                    <button type="button" class="main-tab" data-tab="lotteries"><i class="fas fa-ticket" aria-hidden="true"></i>Lottery catalogue</button>
+                    <button type="button" class="main-tab" data-tab="parser"><i class="fas fa-code" aria-hidden="true"></i>QR parser rules</button>
+                    <button type="button" class="main-tab" data-tab="prizePdfs"><i class="fas fa-file-pdf" aria-hidden="true"></i>Prize PDFs</button>
+                    <button type="button" class="main-tab" data-tab="resultLogs"><i class="fas fa-clipboard-list" aria-hidden="true"></i>Result access logs</button>
+                    <div class="nav-group">Publishing</div>
+                    <button type="button" class="main-tab" data-tab="announcements"><i class="fas fa-bullhorn" aria-hidden="true"></i>Announcements</button>
+                    <button type="button" class="main-tab" data-tab="specialImage"><i class="fas fa-image" aria-hidden="true"></i>Special image</button>
+                    <button type="button" class="main-tab" data-tab="majorWins"><i class="fas fa-trophy" aria-hidden="true"></i>Major wins</button>
+                    <button type="button" class="main-tab" data-tab="addWinner"><i class="fas fa-crown" aria-hidden="true"></i>Add winner / Jackpot</button>
+                    <button type="button" class="main-tab" data-tab="videos"><i class="fas fa-video" aria-hidden="true"></i>Videos</button>
+                    <button type="button" class="main-tab" data-tab="feedback"><i class="fas fa-comments" aria-hidden="true"></i>Feedback</button>
+                    <div class="nav-group">System</div>
+                    <button type="button" class="main-tab" data-tab="settings"><i class="fas fa-sliders" aria-hidden="true"></i>App settings</button>
+                </nav>
 
                 <!-- DASHBOARD TAB -->
                 <div id="dashboardTab" class="tab-content active">
+                    <div class="admin-toolbar"><button type="button" class="btn btn-primary" id="refreshOverview"><i class="fas fa-rotate" aria-hidden="true"></i> Refresh overview</button></div>
+                    <p class="admin-status dashboard-status" id="dashboardStatus" role="status"></p>
                     <div class="card-menu-grid">
-                        <div class="menu-card" onclick="switchTab('payments')" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="menu-card" role="button" tabindex="0" data-overview-card onclick="switchTab('payments')" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
                             <i class="fas fa-credit-card" style="color: white;"></i>
                             <h3>Payment Requests</h3>
                             <p>Pending payments</p>
                             <div class="card-badge" id="pendingCountBadge">0</div>
                         </div>
-                        <div class="menu-card" onclick="switchTab('users')" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                        <div class="menu-card" role="button" tabindex="0" data-overview-card onclick="showAdminUsers('')" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
                             <i class="fas fa-users" style="color: white;"></i>
                             <h3>All Users</h3>
                             <p>Total registered</p>
                             <div class="card-badge" id="totalUsersBadge">0</div>
                         </div>
-                        <div class="menu-card" onclick="switchTab('active')" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);">
+                        <div class="menu-card" role="button" tabindex="0" data-overview-card onclick="switchTab('active')" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);">
                             <i class="fas fa-check-circle" style="color: white;"></i>
                             <h3>Active Users</h3>
                             <p>Approved access</p>
                             <div class="card-badge" id="activeUsersBadge">0</div>
                         </div>
-                        <div class="menu-card" onclick="switchTab('users')" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                        <div class="menu-card" role="button" tabindex="0" data-overview-card onclick="showAdminUsers('expired')" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
                             <i class="fas fa-clock" style="color: white;"></i>
                             <h3>Expired Users</h3>
                             <p>Need renewal</p>
@@ -1181,6 +1351,16 @@
                         </div>
                     </div>
 
+                    <h3>Today’s activity</h3>
+                    <div class="admin-activity">
+                        <div><strong id="overviewDau">—</strong><span>Active today</span></div>
+                        <div><strong id="overviewViews">—</strong><span>Result views</span></div>
+                        <div><strong id="overviewScans">—</strong><span>QR scans</span></div>
+                        <div><strong id="overviewMahajanaApp">—</strong><span>Mahajana app views</span></div>
+                        <div><strong id="overviewMahajanaWeb">—</strong><span>Mahajana web views</span></div>
+                    </div>
+                    <h3>Subscriptions expiring within 3 days <span id="expiringSoonCount"></span></h3>
+                    <div id="expiringSoonList" class="admin-status" aria-live="polite"></div>
                     <div class="bulk-update-card">
                         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
                             <div>
@@ -1195,7 +1375,7 @@
                     </div>
 
                     <div class="charts-row">
-                        <div class="chart-card"><h3><i class="fas fa-chart-line"></i> Monthly Revenue</h3><canvas id="revenueChart"></canvas></div>
+                        <div class="chart-card"><h3><i class="fas fa-chart-line"></i> Approved payments by submission month</h3><canvas id="revenueChart"></canvas></div>
                         <div class="chart-card"><h3><i class="fas fa-chart-bar"></i> User Status</h3><canvas id="userStatusChart"></canvas></div>
                     </div>
                 </div>
@@ -1203,9 +1383,11 @@
                 <!-- PAYMENTS TAB -->
                 <div id="paymentsTab" class="tab-content">
                     <div class="search-bar">
-                        <input type="text" id="paymentSearch" placeholder="🔍 Search by name or phone..." onkeyup="filterPayments()">
+                        <input type="search" id="paymentSearch" aria-label="Search payments" placeholder="Search by name or phone" oninput="filterPayments()">
+                        <select class="payment-duration" id="paymentStatus" aria-label="Payment status"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="all">All payments</option></select>
                         <button class="btn-primary" onclick="exportPaymentsToCSV()"><i class="fas fa-download"></i> Export CSV</button>
                     </div>
+                    <p class="admin-status" id="paymentStatusMessage" role="status"></p>
                     <div id="paymentsList"></div>
                 </div>
 
@@ -1215,6 +1397,35 @@
                         <input type="text" id="userSearch" placeholder="🔍 Name, Phone, KLSA / KLSC Registration No..." oninput="filterUsers()">
                         <button class="btn-primary" onclick="exportUsersToCSV()"><i class="fas fa-download"></i> Export CSV</button>
                     </div>
+
+<div class="search-bar admin-layout">
+    <label class="admin-label">Status or role<select id="userFilter"><option value="">All users</option><option value="approved">Approved</option><option value="pending">Pending</option><option value="expired">Expired</option><option value="blocked">Blocked</option><option value="agent">Agents</option><option value="customer">Customers</option></select></label>
+    <button type="button" class="btn" id="copyActiveAgentNumbers">Copy active agent WhatsApp numbers</button>
+</div>
+<p id="userActionStatus" class="admin-status" role="status"></p>
+<dialog id="userProfileDialog" class="admin-layout admin-dialog">
+    <form class="admin-form">
+        <h3>User profile</h3>
+        <div class="admin-grid">
+            <label>Full name<input name="fullName" required></label>
+            <label>Phone<input name="phone" type="tel"></label>
+            <label>Account email<input name="email" readonly></label>
+            <label>Registration<input name="registrationNo" readonly></label>
+            <label>Role<select name="userType"><option value="customer">Customer</option><option value="agent">Agent</option><option value="admin" disabled>Admin</option></select></label>
+            <label>Shop name<input name="shopName"></label>
+            <label>City<input name="city"></label>
+            <label>Device 1<input name="deviceId" readonly></label>
+            <label>Device 2<input name="deviceId2" readonly></label>
+        </div>
+        <div class="admin-actions">
+            <button class="btn btn-primary" type="submit">Save profile</button>
+            <button class="btn" type="button" data-reset-devices>Reset devices</button>
+            <button class="btn btn-danger" type="button" data-delete-user>Delete profile</button>
+            <button class="btn" type="button" data-close-user>Close</button>
+        </div>
+        <p class="admin-status" role="status"></p>
+    </form>
+</dialog>
                     <div class="bulk-bar" id="bulkBar" style="display:none;">
                         <div class="bulk-actions">
                             <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll()"> Select All
@@ -1354,6 +1565,7 @@
                 <div id="qrResultsTab" class="tab-content">
                     <div class="chart-card">
                         <h2 style="margin-bottom:15px;"><i class="fas fa-edit" style="color:var(--warning);"></i> Enter Draw Results</h2>
+                        <p class="admin-status">To award points for Mahajana and Lagna guesses, open <button type="button" class="btn-sm" onclick="switchTab('publishing')">Mahajana &amp; Lagna</button>.</p>
                         <div class="upload-date-row">
                             <div class="input-field">
                                 <label>Select Lottery</label>
@@ -1362,7 +1574,7 @@
                             <div class="input-field">
                                 <label>Draw Number</label>
                                 <div style="display:flex;gap:8px;align-items:stretch;">
-                                    <input type="number" id="qrDrawNo" placeholder="e.g. 2450" style="flex:1;">
+                                    <input type="text" inputmode="numeric" id="qrDrawNo" placeholder="e.g. 2450" style="flex:1;">
                                     <button type="button" class="btn btn-info" onclick="searchExistingDrawFromWeb()" style="width:auto;min-width:125px;padding:0 16px;">
                                         <i class="fas fa-search"></i> Search
                                     </button>
@@ -1406,6 +1618,12 @@
                             <textarea id="qrPrizeJson" rows="4" style="font-family:monospace;"></textarea>
                         </div>
 
+
+                        <div class="upload-date-row">
+                            <label class="input-field">Lagna 2<select id="qrLagna2"></select></label>
+                            <label class="input-field">Special Number 2<input id="qrSpecial2" type="text"></label>
+                            <label class="input-field">Special Number 3<input id="qrSpecial3" type="text"></label>
+                        </div>
                         <!-- THREE LINES: only for Jaya / Ada / Jathika -->
                         <div id="webThreeLinesContainer" style="display:none;margin-top:20px;padding:15px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);">
                             <h4 style="margin-bottom:10px;font-size:13px;color:var(--info);">Three Lines (Jaya / Ada / Jathika)</h4>
@@ -1422,9 +1640,12 @@
                                 <input type="text" id="qrBottomLine" placeholder="e.g. 45 67 89">
                             </div>
                         </div>
-                        <button class="btn btn-success" style="width:100%;height:50px;" onclick="saveQRResultFromWeb()">
-                            <i class="fas fa-save"></i> Save Draw Result
-                        </button>
+                        <label><input type="checkbox" id="qrNotifyUsers"> Queue result notification</label>
+                        <div class="admin-actions" style="margin-top:12px">
+                            <button type="button" class="btn btn-success" id="qrSaveDraw" onclick="saveQRResultFromWeb()">Save draw result</button>
+                            <button type="button" class="btn btn-danger" id="qrDeleteDraw" onclick="deleteQRDrawFromWeb()" hidden>Delete draw</button>
+                        </div>
+                        <p class="admin-status" id="qrDrawStatus" role="status" aria-live="polite"></p>
                     </div>
                 </div>
 
@@ -1559,7 +1780,11 @@
                             </div>
                         </div>
 
-                        <div id="superWinnerMsg" style="margin-top:12px;"></div>
+                        <div id="superWinnerMsg" style="margin-top:12px;" role="status"></div>
+                    </div>
+                    <div class="chart-card" style="margin-top:16px;">
+                        <h3>Recent winner history</h3>
+                        <div id="winnersList" aria-live="polite"></div>
                     </div>
                 </div>
 
@@ -1703,16 +1928,15 @@
                 </div>
 
                 <!-- SETTINGS TAB -->
-                <div id="settingsTab" class="tab-content">
-                    <div class="chart-card">
-                        <h3><i class="fas fa-sliders-h"></i> System Configuration</h3>
-                        <div class="input-field"><label>Lucky Message (Home Screen)</label><input type="text" id="webLuckyMsg"></div>
-                        <div class="input-field"><label>Monthly Price (Rs.)</label><input type="number" id="webMonthlyPrice"></div>
-                        <div class="input-field"><label>Min App Version (For Force Update)</label><input type="number" id="webMinVersion"></div>
-                        <button class="btn btn-primary" style="width:100%;" onclick="saveWebSettings()"><i class="fas fa-save"></i> Save Settings</button>
-                        <div class="settings-note">Firestore: settings/app_config</div>
-                    </div>
-                </div>
+                <section id="agentsTab" class="tab-content admin-layout"></section>
+                <section id="luckyAgentsTab" class="tab-content admin-layout"></section>
+                <section id="publishingTab" class="tab-content admin-layout"></section>
+                <section id="lotteriesTab" class="tab-content admin-layout"></section>
+                <section id="parserTab" class="tab-content admin-layout"></section>
+                <section id="prizePdfsTab" class="tab-content admin-layout"></section>
+                <section id="resultLogsTab" class="tab-content admin-layout"></section>
+                <section id="videosTab" class="tab-content admin-layout"></section>
+                <section id="settingsTab" class="tab-content admin-layout"></section>
 
             </div>
         </div>
@@ -1744,13 +1968,13 @@
         let currentUserPage = 1;
         const usersPerPage = 10;
 
-        function getExpiryDateSafe(userData) {
-            if (!userData.expiryDate) return null;
-            if (userData.expiryDate.toDate) return userData.expiryDate.toDate();
-            if (userData.expiryDate.seconds) return new Date(userData.expiryDate.seconds * 1000);
-            if (userData.expiryDate instanceof Date) return userData.expiryDate;
-            return null;
-        }
+function getExpiryDateSafe(data) {
+    const value = data.expiryDate;
+    if (value == null || value === '') return null;
+    const date = typeof value?.toDate === 'function' ? value.toDate() :
+        typeof value?.seconds === 'number' ? new Date(value.seconds * 1000) : new Date(value);
+    return Number.isFinite(date.getTime()) ? date : null;
+}
 
         function downloadCSV(csv, filename) {
             const blob = new Blob([csv], { type: 'text/csv' });
@@ -1764,65 +1988,37 @@
 
         function setTheme(theme) {
             document.documentElement.setAttribute('data-theme', theme);
-            localStorage.setItem('theme', theme);
+            try { localStorage.setItem('theme', theme); } catch { /* The current theme still applies. */ }
         }
 
         function toggleTheme() {
             const current = document.documentElement.getAttribute('data-theme');
             setTheme(current === 'dark' ? 'light' : 'dark');
         }
-        const savedTheme = localStorage.getItem('theme') || 'light';
+        let savedTheme = 'light';
+        try { if (localStorage.getItem('theme') === 'dark') savedTheme = 'dark'; } catch { /* Use the default theme. */ }
         setTheme(savedTheme);
 
-        // ==================== ADMIN LOGIN ====================
-        window.adminLogin = async function() {
-            const email = document.getElementById('adminEmail').value;
-            const password = document.getElementById('adminPassword').value;
-            const msgDiv = document.getElementById('loginMsg');
-            try {
-                await auth.signInWithEmailAndPassword(email, password);
-                document.getElementById('loginSection').style.display = 'none';
-                document.getElementById('dashboardContent').style.display = 'block';
-                await loadAllData();
-                setDefaultSuperWinnerDate();
-                loadAgentsForWinners();
-            } catch (e) {
-                msgDiv.innerHTML = '<span style="color:red;">❌ Invalid credentials</span>';
-            }
-        };
+function effectiveUserStatus(user, now = new Date()) {
+    const expiry = getExpiryDateSafe(user);
+    return user.status === 'approved' && expiry && expiry < now ? 'expired' : user.status || 'pending';
+}
 
-        window.logout = async function() {
-            await auth.signOut();
-            location.reload();
-        };
+async function loadAllData() {
+    const results = await Promise.allSettled([loadPayments(), loadUsers(), loadActiveUsers(), updateCardBadges(), initCharts(), loadExpiringSoonUsers(), loadAdminAnalytics()]);
+    const failures = results.filter(result => result.status === 'rejected');
+    document.getElementById('dashboardStatus').textContent = failures.length ?
+        `Some dashboard data could not be loaded. ${failures[0].reason?.message || ''}` : '';
+}
 
-        // ==================== EXPIRY STATUS SYNC ====================
-        async function syncExpiredUsers() {
-            const snapshot = await db.collection('users').where('status', '==', 'approved').get();
-            const now = new Date();
-            const batch = db.batch();
-            let count = 0;
-            snapshot.docs.forEach(doc => {
-                const expiry = getExpiryDateSafe(doc.data());
-                if (expiry && expiry < now) {
-                    batch.update(doc.ref, { status: 'expired' });
-                    count++;
-                }
-            });
-            if (count > 0) await batch.commit();
-            return count;
-        }
-
-        // ==================== LOAD ALL DATA ====================
-        async function loadAllData() {
-            await syncExpiredUsers();
-            await updateCardBadges();
-            await loadPayments();
-            await loadUsers();
-            await loadActiveUsers();
-            await initCharts();
-            await loadExpiringSoonUsers();
-        }
+async function loadAdminAnalytics() {
+    const today = colomboDate();
+    const snapshot = await db.collection('analytics').doc(today).get();
+    const data = snapshot.data() || {};
+    for (const [key, id] of [['dau','overviewDau'],['result_view','overviewViews'],['qr_scan','overviewScans'],['mahajana_view_app','overviewMahajanaApp'],['mahajana_view_web','overviewMahajanaWeb']]) {
+        document.getElementById(id).textContent = snapshot.exists ? new Intl.NumberFormat('en-LK').format(Number(data[key] || 0)) : '—';
+    }
+}
 
         async function updateCardBadges() {
             const pending = await db.collection('paymentRequests').where('status', '==', 'pending').get();
@@ -1834,108 +2030,172 @@
                 const expiry = getExpiryDateSafe(doc.data());
                 return expiry && expiry >= now;
             }).length;
-            const expiredCount = allUsers.filter(doc => {
-                const u = doc.data();
-                const expiry = getExpiryDateSafe(u);
-                return !!expiry && expiry < now;
-            }).length;
+            const expiredCount = allUsers.filter(doc => effectiveUserStatus(doc.data(), now) === 'expired').length;
             document.getElementById('pendingCountBadge').innerText = pending.size;
             document.getElementById('totalUsersBadge').innerText = totalUsers.size;
             document.getElementById('activeUsersBadge').innerText = activeCount;
             document.getElementById('expiredUsersBadge').innerText = expiredCount;
         }
 
-        // ==================== PAYMENTS ====================
-        async function loadPayments() {
-            const snapshot = await db.collection('paymentRequests').where('status', '==', 'pending').get();
-            paymentRequests = [];
+function subscriptionExpiry(profile, months) {
+    const offset = 19800000;
+    const local = new Date(Math.max(Date.now(), getExpiryDateSafe(profile)?.getTime() || 0) + offset);
+    const year = local.getUTCFullYear();
+    const month = local.getUTCMonth() + months;
+    return new Date(Date.UTC(year, month, Math.min(local.getUTCDate(), new Date(Date.UTC(year, month + 1, 0)).getUTCDate()), 23, 59, 59) - offset);
+}
 
-            // Remove pending requests when the related user is already active.
-            // This also keeps the web panel in sync when the user's expiry was
-            // extended/activated from the mobile Admin Panel.
-            const requestsToDelete = [];
-            for (const doc of snapshot.docs) {
-                const p = doc.data();
-                let userIsActive = false;
-                try {
-                    if (p.userId) {
-                        const userSnap = await db.collection('users').doc(p.userId).get();
-                        if (userSnap.exists) {
-                            const u = userSnap.data();
-                            const expiry = getExpiryDateSafe(u);
-                            userIsActive = u.status === 'approved' && expiry && expiry >= new Date();
-                        }
-                    }
-                } catch (e) {
-                    console.warn('Could not check payment request user:', e);
-                }
+async function prepareRegistration(tx, profile, updates) {
+    if (String(profile.registrationNo || '').trim() && String(profile.registrationNo).trim().toLowerCase() !== 'pending') return;
+    const agent = profile.userType === 'agent';
+    const field = agent ? 'agentCount' : 'customerCount';
+    const ref = db.collection('counters').doc('users');
+    const counter = (await tx.get(ref)).data()?.[field] ?? 0;
+    if (!Number.isSafeInteger(counter) || counter < 0 || counter >= Number.MAX_SAFE_INTEGER) throw new Error('The registration counter is invalid.');
+    const next = counter + 1;
+    updates.registrationNo = `${agent ? 'KLSA' : 'KLSC'}${String(next).padStart(4, '0')}`;
+    tx.set(ref, {[field]: next}, {merge: true});
+}
 
-                if (userIsActive) {
-                    requestsToDelete.push(doc.ref);
-                } else {
-                    paymentRequests.push({ id: doc.id, ...p });
-                }
-            }
+function exportAdminCsv(filename, headers, rows) {
+    const quote = value => {
+        const raw = String(value ?? '');
+        const safe = /^[\s]*[=+\-@]|^[\t\r\n]/.test(raw) ? `'${raw}` : raw;
+        return `"${safe.replaceAll('"', '""')}"`;
+    };
+    downloadCSV('\uFEFF' + [headers, ...rows].map(row => row.map(quote).join(',')).join('\r\n'), filename);
+}
 
-            if (requestsToDelete.length) {
-                const batch = db.batch();
-                requestsToDelete.forEach(ref => batch.delete(ref));
-                await batch.commit();
-            }
-
-            renderPayments();
-        }
-
-        function renderPayments() {
-            const search = document.getElementById('paymentSearch')?.value.toLowerCase() || '';
-            const filtered = paymentRequests.filter(p =>
-                p.userName?.toLowerCase().includes(search) || p.userPhone?.includes(search)
-            );
-            document.getElementById('paymentsList').innerHTML = filtered.map(p => `
-                <div class="payment-card">
-                    <div class="info">
-                        <strong>${p.userName}</strong>
-                        <small>${p.userPhone} | Rs.${p.amount} | ${new Date(p.paymentDate).toLocaleDateString()}</small>
-                        ${p.note ? `<br><small>📝 ${p.note}</small>` : ''}
-                    </div>
-                    <div>
-                        <button class="btn-sm btn-success" onclick="approvePayment('${p.id}','${p.userId}')">Approve</button>
-                        <button class="btn-sm btn-danger" onclick="rejectPayment('${p.id}')">Reject</button>
-                    </div>
+function installPaymentControls() {
+    const inProgress = new Set();
+    const formatter = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Colombo', dateStyle: 'medium'});
+    const list = document.getElementById('paymentsList');
+    const statusText = document.getElementById('paymentStatusMessage');
+    const phone = p => String(p.phone || p.userPhone || '').trim();
+    const paymentDate = p => getExpiryDateSafe({expiryDate: p.timestamp ?? p.paymentDate});
+    const receiptLink = p => {
+        try {
+            const url = new URL(p.receiptUrl || p.slipUrl);
+            return url.protocol === 'https:' ? url.href : '';
+        } catch { return ''; }
+    };
+    const payments = db.collection('paymentRequests');
+    const users = db.collection('users');
+    function render() {
+        const search = document.getElementById('paymentSearch').value.trim().toLowerCase();
+        const state = document.getElementById('paymentStatus').value;
+        const filtered = paymentRequests.filter(p => (state === 'all' || p.status === state) &&
+            [p.userName, phone(p), p.id].some(value => String(value ?? '').toLowerCase().includes(search)));
+        list.innerHTML = filtered.map(p => {
+            const date = paymentDate(p);
+            const receipt = receiptLink(p);
+            const disabled = inProgress.has(p.id) ? 'disabled' : '';
+            return `<article class="payment-card" data-payment-id="${escapeHtml(p.id)}">
+                <div class="info">
+                    <strong>${escapeHtml(p.userName || 'Unknown user')}</strong>
+                    <small>${escapeHtml(phone(p) || '—')} · Rs. ${escapeHtml(p.amount ?? '—')} · ${date ? formatter.format(date) : '—'} · ${escapeHtml(p.status || '—')}</small>
+                    ${p.note ? `<small>${escapeHtml(p.note)}</small>` : ''}
+                    ${receipt ? `<a href="${escapeHtml(receipt)}" target="_blank" rel="noopener noreferrer">View receipt</a>` : ''}
                 </div>
-            `).join('') || '<div style="text-align:center;padding:40px;">No pending payments</div>';
+                ${p.status === 'pending' ? `<div class="admin-actions">
+                    <select class="payment-duration" aria-label="Subscription extension" ${disabled}>
+                        <option value="1">+1 month</option><option value="3">+3 months</option><option value="6">+6 months</option><option value="12">+1 year</option><option value="0">Payment only</option>
+                    </select>
+                    <button type="button" class="btn-sm btn-success" data-payment-action="approved" ${disabled}>Approve</button>
+                    <button type="button" class="btn-sm btn-danger" data-payment-action="rejected" ${disabled}>Reject</button>
+                </div>` : ''}
+            </article>`;
+        }).join('') || '<div class="empty-state">No matching payments.</div>';
+    }
+    async function load() {
+        const state = document.getElementById('paymentStatus').value;
+        const query = state === 'all' ? payments : payments.where('status', '==', state);
+        const snapshot = await query.get();
+        if (state !== document.getElementById('paymentStatus').value) return;
+        paymentRequests = snapshot.docs.map(doc => ({...doc.data(), id: doc.id}))
+            .sort((a, b) => (paymentDate(b)?.getTime() || 0) - (paymentDate(a)?.getTime() || 0));
+        render();
+    }
+    async function findUser(p) {
+        if (p.userId && typeof p.userId === 'string' && !p.userId.includes('/')) {
+            const doc = await users.doc(p.userId).get();
+            if (doc.exists) return doc.ref;
         }
-
-        window.approvePayment = async function(requestId, userId) {
-            const expiry = new Date();
-            expiry.setDate(expiry.getDate() + 30);
-            await db.collection('users').doc(userId).update({
-                status: 'approved',
-                expiryDate: firebase.firestore.Timestamp.fromDate(expiry)
-            });
-            await db.collection('paymentRequests').doc(requestId).update({ status: 'approved' });
-            alert('✅ User approved for 30 days');
-            await loadAllData();
-        };
-
-        window.rejectPayment = async function(requestId) {
-            await db.collection('paymentRequests').doc(requestId).update({ status: 'rejected' });
-            alert('❌ Payment rejected');
-            await loadPayments();
-        };
-
-        window.filterPayments = function() { renderPayments(); };
-
-        window.exportPaymentsToCSV = async function() {
-            let csv = "Date,User,Phone,Amount,Note,Status\n";
-            const snapshot = await db.collection('paymentRequests').get();
-            snapshot.forEach(doc => {
+        if (!phone(p)) return null;
+        const matches = await users.where('phone', '==', phone(p)).limit(2).get();
+        if (matches.size > 1) throw new Error('Several accounts match this phone. Verify the account or use Payment only.');
+        return matches.docs[0]?.ref || null;
+    }
+    async function decide(original, state, months) {
+        const requestRef = payments.doc(original.id);
+        const userRef = months ? await findUser(original) : null;
+        if (months && !userRef) throw new Error('No matching user account. Check the account or select Payment only.');
+        return db.runTransaction(async tx => {
+            const request = await tx.get(requestRef);
+            const current = request.data();
+            if (current?.status !== 'pending') throw new Error('This payment has already been processed.');
+            if (!userRef) {
+                tx.update(requestRef, {status: state});
+                return null;
+            }
+            if (current.userId !== original.userId || phone(current) !== phone(original)) throw new Error('The payment details changed. Refresh to review.');
+            const user = await tx.get(userRef);
+            const profile = user.data();
+            if (!user.exists || (user.id !== current.userId && profile.phone !== phone(current))) throw new Error('The account changed. Refresh to review.');
+            const expiry = subscriptionExpiry(profile, months);
+            const updates = {status: 'approved', expiryDate: firebase.firestore.Timestamp.fromDate(expiry)};
+            await prepareRegistration(tx, profile, updates);
+            tx.update(userRef, updates);
+            tx.update(requestRef, {status: state});
+            return expiry;
+        });
+    }
+    list.addEventListener('click', async event => {
+        const button = event.target.closest('[data-payment-action]');
+        if (!button) return;
+        const card = button.closest('[data-payment-id]');
+        const p = paymentRequests.find(record => record.id === card.dataset.paymentId);
+        if (!p || inProgress.has(p.id)) return;
+        const state = button.dataset.paymentAction;
+        const months = state === 'approved' ? Number(card.querySelector('select').value) : 0;
+        if (![0, 1, 3, 6, 12].includes(months) || !confirm(`${state === 'approved' ? 'Approve' : 'Reject'} this payment${months ? ` and extend access by ${months} month(s)` : ''}?`)) return;
+        inProgress.add(p.id);
+        card.querySelectorAll('button, select').forEach(control => { control.disabled = true; });
+        statusText.textContent = 'Saving payment decision…';
+        try {
+            const expiry = await decide(p, state, months);
+            p.status = state;
+            const message = expiry ? `Approved. Access extended through ${formatter.format(expiry)}.` : `Payment ${state}.`;
+            statusText.textContent = message;
+            render();
+            try { await loadAllData(); }
+            catch (error) { statusText.textContent = `${message} Refresh failed: ${error.message}`; }
+        } catch (error) { statusText.textContent = `Payment could not be processed: ${error.message}`; }
+        finally {
+            inProgress.delete(p.id);
+            const row = [...list.querySelectorAll('[data-payment-id]')].find(item => item.dataset.paymentId === p.id);
+            row?.querySelectorAll('button, select').forEach(control => { control.disabled = false; });
+        }
+    });
+    window.filterPayments = render;
+    document.getElementById('paymentStatus').addEventListener('change', () => {
+        list.innerHTML = '<p class="empty-state">Loading payments…</p>';
+        load().catch(error => { statusText.textContent = error.message; });
+    });
+    window.exportPaymentsToCSV = async () => {
+        try {
+            const snapshot = await payments.get();
+            const rows = snapshot.docs.map(doc => {
                 const p = doc.data();
-                csv +=
-                    `"${new Date(p.paymentDate).toLocaleDateString()}","${p.userName}","${p.userPhone}","${p.amount}","${p.note||''}","${p.status}"\n`;
+                const date = paymentDate(p);
+                return [date && formatter.format(date), p.userName, phone(p), p.amount, p.note, p.status, receiptLink(p)];
             });
-            downloadCSV(csv, "payments_export.csv");
-        };
+            exportAdminCsv('payments_export.csv', ['Date', 'User', 'Phone', 'Amount', 'Note', 'Status', 'Receipt'], rows);
+        } catch (error) { statusText.textContent = error.message; }
+    };
+    return load;
+}
+const loadPayments = installPaymentControls();
 
         // ==================== USERS ====================
         async function loadUsers() {
@@ -1948,7 +2208,10 @@
                     fullName: data.fullName || data.name || 'Unknown',
                     phone: data.phone || '-',
                     registrationNo: String(data.registrationNo || ''),
-                    status: data.status || 'pending',
+                    status: effectiveUserStatus(data),
+                    userType: data.userType || 'customer',
+                    email: data.email || '',
+                    deviceCount: Math.max(Array.isArray(data.activeDevices) ? data.activeDevices.length : 0, Number(Boolean(data.deviceId)) + Number(Boolean(data.deviceId2))),
                     expiryDate: data.expiryDate || null,
                     activeDevices: data.activeDevices || [],
                     registeredAt: data.registeredAt || null
@@ -1959,33 +2222,36 @@
 
         function renderUsersTable() {
             const search = (document.getElementById('userSearch')?.value || '').trim().toLocaleLowerCase();
-            const filtered = allUsers.filter(u =>
-                String(u.fullName || '').toLocaleLowerCase().includes(search) ||
-                String(u.phone || '').includes(search) ||
-                String(u.registrationNo || '').toLocaleLowerCase().includes(search)
-            );
+            const choice = document.getElementById('userFilter').value;
+            const filtered = allUsers.filter(u => (!choice || u.status === choice || u.userType === choice) &&
+                [u.fullName, u.phone, u.registrationNo].some(value => String(value || '').toLocaleLowerCase().includes(search)));
+            currentUserPage = Math.min(currentUserPage, Math.max(1, Math.ceil(filtered.length / usersPerPage)));
             const totalPages = Math.ceil(filtered.length / usersPerPage);
             const start = (currentUserPage - 1) * usersPerPage;
             const paginated = filtered.slice(start, start + usersPerPage);
 
             document.getElementById('usersList').innerHTML = paginated.map(u => `
                 <tr>
-                    <td class="row-select"><input type="checkbox" class="user-checkbox" data-id="${u.id}" onchange="updateSelectedUsers()"></td>
-                    <td><strong>${u.fullName}</strong></td>
-                    <td>${u.phone}</td>
-                    <td><strong style="color:var(--warning)">${u.registrationNo || '—'}</strong></td>
-                    <td><span class="status-badge status-${u.status}">${u.status}</span></td>
+                    <td class="row-select"><input type="checkbox" class="user-checkbox" data-id="${escapeHtml(u.id)}" ${selectedUserIds.has(u.id) ? 'checked' : ''} onchange="updateSelectedUsers()"></td>
+                    <td><strong>${escapeHtml(u.fullName)}</strong><br><small>${escapeHtml(u.userType)}</small></td>
+                    <td>${escapeHtml(u.phone)}</td>
+                    <td><strong style="color:var(--warning)">${escapeHtml(u.registrationNo || '—')}</strong></td>
+                    <td><span class="status-badge status-${escapeHtml(u.status)}">${escapeHtml(u.status)}</span></td>
                     <td>${u.expiryDate ? new Date(getExpiryDateSafe(u)).toLocaleDateString() : 'Not set'}</td>
-                    <td>${u.activeDevices?.length || 0}/2</td>
+                    <td>${u.deviceCount}/2</td>
                     <td style="display: flex; gap: 4px; flex-wrap: wrap; padding: 8px 15px;">
-                        ${u.status !== 'approved' ? `<button class="btn-sm btn-success" onclick="activateUser('${u.id}')">Approve</button>` : ''}
-                        <button class="btn-sm btn-warning" onclick="extendUser('${u.id}', 30)" title="වත්මන් කල් ඉකුත්වීමට තවත් දින 30ක් එකතු කරන්න">+30 Days</button>
-                        <button class="btn-sm btn-info" onclick="extendUserCustom('${u.id}')" title="අභිරුචි දින ගණනක් එකතු කරන්න">Extend</button>
-                        <button class="btn-sm btn-danger" onclick="blockUser('${u.id}')">Block</button>
+                        <button type="button" class="btn-sm" onclick="openAdminUser(${inlineArgs(u.id)})">Profile</button>
+                        ${u.status !== 'approved' ? `<button class="btn-sm btn-success" onclick="activateUser(${inlineArgs(u.id)})">Approve</button>` : ''}
+                        <button class="btn-sm btn-warning" onclick="extendUser(${inlineArgs(u.id, 30)})" title="වත්මන් කල් ඉකුත්වීමට තවත් දින 30ක් එකතු කරන්න">+30 Days</button>
+                        <button class="btn-sm btn-info" onclick="extendUserCustom(${inlineArgs(u.id)})" title="අභිරුචි දින ගණනක් එකතු කරන්න">Extend</button>
+                        <button class="btn-sm btn-danger" onclick="blockUser(${inlineArgs(u.id)})">Block</button>
                     </td>
                 </tr>
-            `).join('');
+            `).join('') || '<tr><td colspan="8">No matching users.</td></tr>';
 
+            const selectAll = document.getElementById('selectAllCheckbox');
+            selectAll.checked = paginated.length > 0 && paginated.every(user => selectedUserIds.has(user.id));
+            selectAll.indeterminate = !selectAll.checked && paginated.some(user => selectedUserIds.has(user.id));
             let phtml = '';
             for (let i = 1; i <= totalPages; i++) {
                 phtml += `<button class="page-btn ${i === currentUserPage ? 'active' : ''}" onclick="goToUserPage(${i})">${i}</button>`;
@@ -2002,14 +2268,8 @@
             renderUsersTable(); };
 
         window.activateUser = async function(userId) {
-            const expiry = new Date();
-            expiry.setDate(expiry.getDate() + 30);
-            await db.collection('users').doc(userId).update({
-                status: 'approved',
-                expiryDate: firebase.firestore.Timestamp.fromDate(expiry)
-            });
-            alert('✅ User approved for 30 days');
-            await loadAllData();
+            try { await approveUserProfile(userId); await loadAllData(); }
+            catch (error) { document.getElementById('userActionStatus').textContent = error.message; }
         };
 
         window.blockUser = async function(userId) {
@@ -2059,10 +2319,10 @@
 
         window.toggleSelectAll = function() {
             const cbs = document.querySelectorAll('.user-checkbox');
-            selectedUserIds.clear();
             cbs.forEach(cb => {
                 cb.checked = document.getElementById('selectAllCheckbox').checked;
                 if (cb.checked) selectedUserIds.add(cb.dataset.id);
+                else selectedUserIds.delete(cb.dataset.id);
             });
             renderUsersTable();
         };
@@ -2077,16 +2337,11 @@
 
         window.bulkActivate = async function() {
             if (selectedUserIds.size === 0) { alert('Select users first'); return; }
-            if (!confirm(`Approve ${selectedUserIds.size} users for 30 days?`)) return;
-            const expiry = new Date();
-            expiry.setDate(expiry.getDate() + 30);
+            if (!confirm(`Approve ${selectedUserIds.size} selected users for one month where access is inactive?`)) return;
             let count = 0;
             for (const id of selectedUserIds) {
                 try {
-                    await db.collection('users').doc(id).update({
-                        status: 'approved',
-                        expiryDate: firebase.firestore.Timestamp.fromDate(expiry)
-                    });
+                    await approveUserProfile(id);
                     count++;
                 } catch (e) {}
             }
@@ -2169,61 +2424,61 @@
                 const expiry = getExpiryDateSafe(u);
                 const daysLeft = Math.max(0, Math.ceil((expiry - now) / (1000 * 60 * 60 * 24)));
                 return `<tr>
-                    <td><strong>${u.fullName}</strong></td>
-                    <td>${u.phone}</td>
+                    <td><strong>${escapeHtml(u.fullName)}</strong></td>
+                    <td>${escapeHtml(u.phone)}</td>
                     <td>${expiry.toLocaleDateString()}</td>
                     <td>${daysLeft} days</td>
-                    <td>${u.activeDevices?.length || 0}/2</td>
+                    <td>${Math.max(Array.isArray(u.activeDevices) ? u.activeDevices.length : 0, Number(Boolean(u.deviceId)) + Number(Boolean(u.deviceId2)))}/2</td>
                 </tr>`;
             }).join('') || '<tr><td colspan="5">No active users</td></tr>';
         }
 
-        // ==================== CHARTS ====================
-        async function initCharts() {
-            if (revenueChartInstance) revenueChartInstance.destroy();
-            if (userStatusChartInstance) userStatusChartInstance.destroy();
-
-            const active = (await db.collection('users').where('status', '==', 'approved').get()).size;
-            const pending = (await db.collection('users').where('status', '==', 'pending').get()).size;
-            const expired = (await db.collection('users').where('status', '==', 'expired').get()).size;
-
-            const ctx1 = document.getElementById('revenueChart').getContext('2d');
-            const ctx2 = document.getElementById('userStatusChart').getContext('2d');
-
-            revenueChartInstance = new Chart(ctx1, {
-                type: 'line',
-                data: {
-                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-                    datasets: [{
-                        label: 'Revenue (Rs.)',
-                        data: [12000, 18000, 15000, 25000],
-                        borderColor: '#667eea',
-                        tension: 0.3
-                    }]
-                }
-            });
-
-            userStatusChartInstance = new Chart(ctx2, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Active', 'Pending', 'Expired'],
-                    datasets: [{
-                        data: [active, pending, expired],
-                        backgroundColor: ['#10b981', '#f59e0b', '#ef4444']
-                    }]
-                }
-            });
+async function initCharts() {
+    const [payments, people] = await Promise.all([
+        db.collection('paymentRequests').where('status', '==', 'approved').get(),
+        db.collection('users').get()
+    ]);
+    const now = new Date();
+    const [year, month] = colomboDate(now).split('-').map(Number);
+    const months = Array.from({length: 6}, (_, index) => new Date(Date.UTC(year, month - 6 + index, 1)));
+    const totals = new Map(months.map(date => [date.toISOString().slice(0, 7), 0]));
+    payments.forEach(doc => {
+        const payment = doc.data();
+        const date = getExpiryDateSafe({expiryDate: payment.timestamp ?? payment.paymentDate});
+        const amount = Number(payment.amount);
+        if (!date || !Number.isFinite(amount)) return;
+        const key = colomboDate(date).slice(0, 7);
+        if (totals.has(key)) totals.set(key, totals.get(key) + amount);
+    });
+    const counts = {approved: 0, pending: 0, expired: 0, blocked: 0};
+    people.forEach(doc => {
+        const status = effectiveUserStatus(doc.data(), now);
+        if (Object.hasOwn(counts, status)) counts[status]++;
+    });
+    if (typeof Chart === 'undefined') throw new Error('Charts are temporarily unavailable.');
+    revenueChartInstance?.destroy();
+    userStatusChartInstance?.destroy();
+    revenueChartInstance = new Chart(document.getElementById('revenueChart'), {
+        type: 'bar',
+        data: {
+            labels: months.map(date => new Intl.DateTimeFormat('en', {month: 'short', timeZone: 'UTC'}).format(date)),
+            datasets: [{label: 'Approved payments (Rs.)', data: [...totals.values()], backgroundColor: '#5472dc', borderRadius: 5}]
+        },
+        options: {scales: {y: {beginAtZero: true}}}
+    });
+    userStatusChartInstance = new Chart(document.getElementById('userStatusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Approved', 'Pending', 'Expired', 'Blocked'],
+            datasets: [{data: Object.values(counts), backgroundColor: ['#159b71', '#cc892c', '#d36470', '#7585a3']}]
         }
+    });
+}
 
-        window.exportUsersToCSV = function() {
-            let csv = "Name,Phone,Status,Expiry Date,Devices\n";
-            allUsers.forEach(u => {
-                const expiry = u.expiryDate ? new Date(getExpiryDateSafe(u)).toLocaleDateString() : '-';
-                csv +=
-                    `"${u.fullName}","${u.phone}","${u.status}","${expiry}","${u.activeDevices?.length || 0}"\n`;
-            });
-            downloadCSV(csv, "users_export.csv");
-        };
+        window.exportUsersToCSV = () => exportAdminCsv('users_export.csv',
+            ['Registration', 'Name', 'Phone', 'Email', 'Role', 'Status', 'Expiry date', 'Devices'],
+            allUsers.map(user => [user.registrationNo, user.fullName, user.phone, user.email, user.userType, user.status,
+                getExpiryDateSafe(user) ? colomboDate(getExpiryDateSafe(user)) : '', user.deviceCount]));
 
         // ==================== RESULTS UPLOAD ====================
         function setDefaultResultUploadDate() {
@@ -2472,9 +2727,9 @@
                                 ${exists ? '<i class="fas fa-check-circle"></i> Uploaded' : '<i class="fas fa-times-circle"></i> Not uploaded'}
                             </div>
                             <div class="manager-file-actions">
-                                <button class="preview" ${exists ? `onclick="previewResultFile(${JSON.stringify(item.dateStr)},${JSON.stringify(file.field)})"` : 'disabled style="opacity:.35;cursor:not-allowed"'}><i class="fas fa-eye"></i></button>
-                                <button class="replace" onclick="replaceResultFile(${JSON.stringify(item.dateStr)},${JSON.stringify(file.field)},${JSON.stringify(file.fileName)},${JSON.stringify(file.accept)})"><i class="fas fa-sync"></i></button>
-                                <button class="delete" ${exists ? `onclick="deleteResultFile(${JSON.stringify(item.dateStr)},${JSON.stringify(file.field)},${JSON.stringify(file.fileName)})"` : 'disabled style="opacity:.35;cursor:not-allowed"'}><i class="fas fa-trash"></i></button>
+                                <button class="preview" ${exists ? `onclick="previewResultFile(${inlineArgs(item.dateStr, file.field)})"` : 'disabled style="opacity:.35;cursor:not-allowed"'}><i class="fas fa-eye"></i></button>
+                                <button class="replace" onclick="replaceResultFile(${inlineArgs(item.dateStr, file.field, file.fileName, file.accept)})"><i class="fas fa-sync"></i></button>
+                                <button class="delete" ${exists ? `onclick="deleteResultFile(${inlineArgs(item.dateStr, file.field, file.fileName)})"` : 'disabled style="opacity:.35;cursor:not-allowed"'}><i class="fas fa-trash"></i></button>
                             </div>
                         </div>`;
                 }).join('');
@@ -2486,7 +2741,7 @@
                                 <div class="manager-date"><i class="fas fa-calendar-day" style="color:#ffb6c9;margin-right:7px;"></i>${managerEsc(managerDateLabel(item.dateStr))}</div>
                                 <div class="manager-meta">Document: ${managerEsc(item.docId)} &nbsp;•&nbsp; Storage: results/${managerEsc(item.dateStr)}/</div>
                             </div>
-                            <button class="btn-danger btn-sm" onclick="deleteWholeResult(${JSON.stringify(item.dateStr)})">
+                            <button class="btn-danger btn-sm" onclick="deleteWholeResult(${inlineArgs(item.dateStr)})">
                                 <i class="fas fa-folder-minus"></i> Delete Result
                             </button>
                         </div>
@@ -2497,7 +2752,7 @@
 
         window.previewResultFile = function(dateStr, field) {
             const item = managerResults.find(x => x.dateStr === dateStr);
-            const url = item?.data?.[field];
+            const url = safeHttpsUrl(item?.data?.[field]);
             if (!url) {
                 showResultUploadMessage('Preview URL එක හමු වුණේ නැහැ.', 'warning');
                 return;
@@ -2612,6 +2867,15 @@
             return String(value ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
                 .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
         }
+        function safeHttpsUrl(value) {
+            try {
+                const url = new URL(value);
+                return url.protocol === 'https:' ? url.href : '';
+            } catch { return ''; }
+        }
+        function inlineArgs(...values) {
+            return escapeHtml(values.map(value => JSON.stringify(value)).join(','));
+        }
         function escapeJs(value) {
             return String(value ?? '').replace(/\\/g,'\\\\').replace(/'/g,"\\'")
                 .replace(/\r/g,'\\r').replace(/\n/g,'\\n');
@@ -2665,10 +2929,10 @@
                 snap.forEach(doc => {
                     const u = doc.data();
                     const d = getExpiryDateSafe(u);
-                    if (!d) return;
+                    if (!d || u.status !== 'approved') return;
                     d.setHours(0,0,0,0);
                     if (d >= today && d <= limit) {
-                        users.push({id:doc.id,...u,expiry:d,daysLeft:Math.ceil((d-today)/86400000)});
+                        users.push({...u,id:doc.id,expiry:d,daysLeft:Math.round((d-today)/86400000)});
                     }
                 });
                 users.sort((a,b)=>a.expiry-b.expiry);
@@ -2680,7 +2944,7 @@
                         <div class="row-info"><strong>${escapeHtml(name)}</strong>
                         <small>📱 ${escapeHtml(phone)} &nbsp; | &nbsp; 🆔 ${escapeHtml(reg)} &nbsp; | &nbsp; 📅 ${u.expiry.toLocaleDateString('en-GB')}</small></div>
                         <div class="module-actions"><span class="${u.daysLeft<=1?'expiry-today':'expiry-soon'}">${status}</span>
-                        <button class="btn-sm btn-success" onclick="sendWhatsAppAlert('${escapeJs(name)}','${escapeJs(phone)}','${escapeJs(reg)}')"><i class="fab fa-whatsapp"></i> WhatsApp</button></div>
+                        <button class="btn-sm btn-success" onclick="sendWhatsAppAlert(${inlineArgs(name, phone, reg)})"><i class="fab fa-whatsapp"></i> WhatsApp</button></div>
                     </div>`;
                 }).join('') : '<div class="empty-state">✅ No subscriptions expiring within 3 days.</div>';
             } catch(e) {
@@ -2690,32 +2954,6 @@
         window.sendWhatsAppAlert = function(userName, phone, regNo) {
             const msg = `ආයුබෝවන් ${userName},\n\nඔබගේ KRISHAN LOTTERY SYSTEM ගිණුමේ වලංගු කාලය අවසන් වීමට ආසන්නයි.\n\nලියාපදිංචි අංකය: ${regNo}\n\nකරුණාකර ඔබගේ subscription එක අලුත් කරගන්න.\n\nස්තූතියි ❤️\nKRISHAN TECH & LOTTERY`;
             openWhatsApp(phone,msg);
-        };
-
-        // ---- System Settings
-        async function loadWebSettings() {
-            try {
-                const doc=await db.collection('settings').doc('app_config').get();
-                const s=doc.exists?doc.data():{};
-                document.getElementById('webLuckyMsg').value=s.luckyMessage ?? s.marqueeText ?? s.luckyMsg ?? '';
-                document.getElementById('webMonthlyPrice').value=s.monthlyPrice ?? s.monthly_price ?? 500;
-                document.getElementById('webMinVersion').value=s.minVersion ?? s.minAppVersion ?? s.min_app_version ?? '';
-            } catch(e) { console.error(e); }
-        }
-        window.saveWebSettings = async function() {
-            const luckyMessage=document.getElementById('webLuckyMsg').value.trim();
-            const monthlyPrice=Number(document.getElementById('webMonthlyPrice').value);
-            const minVersion=Number(document.getElementById('webMinVersion').value);
-            if (!monthlyPrice || monthlyPrice<0) return alert('නිවැරදි Monthly Price එකක් ඇතුළත් කරන්න.');
-            if (!minVersion || minVersion<0) return alert('නිවැරදි Min App Version එකක් ඇතුළත් කරන්න.');
-            try {
-                await db.collection('settings').doc('app_config').set({
-                    luckyMessage, marqueeText:luckyMessage, monthlyPrice, minVersion,
-                    updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
-                    updatedBy:auth.currentUser?.uid || null
-                },{merge:true});
-                alert('✅ System Settings saved successfully!');
-            } catch(e) { console.error(e); alert('❌ Settings save failed: '+e.message); }
         };
 
         // ---- Jackpots
@@ -2752,25 +2990,33 @@
         // ---- Mahajana Results
         async function loadMahajanaData() {
             const date=document.getElementById('mjDate'), num=document.getElementById('mjNumber'); if(!date||!num)return;
-            const today=new Date().toISOString().slice(0,10); date.value=today;
+            const selected = date.value || colomboDate();
+            date.value = selected;
+            num.value = '';
             try {
-                const d=await db.collection('mahajana_results').doc(today).get();
+                const d=await db.collection('mahajana_results').doc(selected).get();
                 if(d.exists) {
                     const x=d.data();
-                    num.value=x.fullNumber ?? x.number ?? x.winningNumber ?? '';
+                    if (date.value === selected) num.value=x.fullNumber ?? x.number ?? x.winningNumber ?? '';
                 }
             } catch(e){console.error(e);}
         }
         window.saveMahajanaData = async function() {
             const date=document.getElementById('mjDate').value;
-            const fullNumber=document.getElementById('mjNumber').value.trim();
-            if(!date||!fullNumber)return alert('Draw Date සහ Full Number ඇතුළත් කරන්න.');
+            const fullNumber=document.getElementById('mjNumber').value.replace(/\s+/g,'').toUpperCase();
+            if(!date || !/^[A-Z]\d{6}$/.test(fullNumber)) return alert('Enter the draw date, one letter and six digits.');
             try {
-                await db.collection('mahajana_results').doc(date).set({
-                    id:date, date:firebase.firestore.Timestamp.fromDate(new Date(date+'T00:00:00')),
-                    fullNumber, number:fullNumber, winningNumber:fullNumber,
-                    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-                },{merge:true});
+                const ref = db.collection('mahajana_results').doc(date);
+                await db.runTransaction(async tx => {
+                    const current = (await tx.get(ref)).data();
+                    if (current?.fullNumber && current.fullNumber.replace(/\s+/g,'').toUpperCase() !== fullNumber) {
+                        throw new Error('Changing the published number requires reconciliation of existing scores.');
+                    }
+                    tx.set(ref, {
+                        id: current?.id || date, date: colomboDrawTimestamp(date), fullNumber, number: fullNumber, winningNumber: fullNumber,
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, {merge: true});
+                });
                 alert('✅ Mahajana Home Screen data updated!');
             }catch(e){console.error(e);alert('❌ Mahajana save failed: '+e.message);}
         };
@@ -2830,28 +3076,20 @@
         async function loadWinners() {
             const c=document.getElementById('winnersList'); if(!c)return;
             try {
-                let snap;
-                try {
-                    snap=await db.collection('winners_history').orderBy('createdAt','desc').limit(30).get();
-                } catch (queryError) {
-                    console.warn('Winners orderBy fallback:', queryError);
-                    snap=await db.collection('winners_history').limit(100).get();
-                }
-                const rows=[]; snap.forEach(d=>rows.push({id:d.id,...d.data()}));
-                rows.sort((a,b)=>{
-                    const av=a.createdAt?.toMillis?.() ?? a.createdAt?.seconds*1000 ?? 0;
-                    const bv=b.createdAt?.toMillis?.() ?? b.createdAt?.seconds*1000 ?? 0;
-                    return bv-av;
-                });
+                const history = db.collection('winners_history');
+                const snapshots = await Promise.all(['timestamp', 'createdAt'].map(field => history.orderBy(field, 'desc').limit(30).get()));
+                const rows = [...new Map(snapshots.flatMap(snapshot => snapshot.docs).map(doc => [doc.id, {...doc.data(), documentId: doc.id}])).values()];
+                const time = entry => getExpiryDateSafe({expiryDate: entry.timestamp ?? entry.createdAt})?.getTime() || 0;
+                rows.sort((a,b) => time(b) - time(a));
                 rows.splice(30);
                 c.innerHTML=rows.length?rows.map(w=>`
                     <div class="winner-card">
                         <div class="winner-main">${w.imageUrl?`<img class="winner-thumb" src="${escapeHtml(w.imageUrl)}">`:''}
                             <div><strong>${escapeHtml(w.winnerName||w.name||'Winner')}</strong>
-                            <small style="display:block;color:var(--text-secondary)">🏆 Rs.${Number(w.prizeAmount??w.prize??0).toLocaleString()} · ${escapeHtml(w.lottery||w.lotteryName||'-')} · Draw ${escapeHtml(w.drawNo||'-')}</small>
+                            <small style="display:block;color:var(--text-secondary)">Rs. ${Number(w.amountValue ?? w.prizeAmount ?? w.prize ?? 0).toLocaleString()} · ${escapeHtml(w.lottery || w.lotteryName || '—')} · ${escapeHtml(w.date || w.drawNo || '—')}</small>
                             <small style="color:var(--text-secondary)">📍 ${escapeHtml(w.location||'-')}</small></div>
                         </div>
-                        <button class="btn-sm btn-danger" onclick="deleteWinner('${escapeJs(w.id)}')"><i class="fas fa-trash"></i></button>
+                        <small>${escapeHtml(w.agentName || '')}</small>
                     </div>`).join(''):'<div class="empty-state">No winners found.</div>';
             }catch(e){console.error(e);c.innerHTML='<div class="error-state">❌ Unable to load winners.</div>';}
         }
@@ -3011,6 +3249,7 @@
                 document.getElementById('swLocation').value = '';
                 document.getElementById('swAgentSelect').value = '';
                 setDefaultSuperWinnerDate();
+                await loadWinners();
 
             } catch (e) {
                 console.error('saveSuperWinner error:', e);
@@ -3147,7 +3386,7 @@
                             <td>${majorWinEsc(w.agentName || '—')}</td>
                             <td>${majorWinEsc(w.date || '—')}</td>
                             <td>
-                                <button class="btn-sm btn-danger" onclick="deleteMajorWin('${escapeJs(w.id)}')">
+                                <button class="btn-sm btn-danger" onclick="deleteMajorWin(${inlineArgs(w.id)})">
                                     <i class="fas fa-trash"></i> Delete
                                 </button>
                             </td>
@@ -3204,8 +3443,8 @@
                     <td>${escapeHtml(a.agentName || a.agent || 'Unknown Agent')}</td>
                     <td>⭐ ${escapeHtml(ratingText)}</td>
                     <td>
-                        <button class="btn-sm btn-info" onclick="viewAssistantDetails('${escapeJs(a.id)}')">Details</button>
-                        <button class="btn-sm btn-danger" onclick="deleteAssistantWithRating('${escapeJs(a.id)}','${escapeJs(a.nic || '')}','${escapeJs(a.name || 'Assistant')}')">Remove</button>
+                        <button class="btn-sm btn-info" onclick="viewAssistantDetails(${inlineArgs(a.id)})">Details</button>
+                        <button class="btn-sm btn-danger" onclick="deleteAssistantWithRating(${inlineArgs(a.id, a.nic || '', a.name || 'Assistant')})">Remove</button>
                     </td>
                 </tr>`;
             }).join('') || '<tr><td colspan="6">No assistants found.</td></tr>';
@@ -3300,8 +3539,8 @@
                     const f=doc.data(), name=f.userName||f.fullName||'User', phone=f.userPhone||f.phone||'';
                     html+=`<div class="payment-card"><div class="info"><strong>${escapeHtml(name)} ${phone?`(${escapeHtml(phone)})`:''}</strong>
                         <div class="feedback-message">${escapeHtml(f.message||f.feedback||f.text||'')}</div></div>
-                        <div class="module-actions"><button class="btn-sm btn-success" onclick="replyWhatsApp('${escapeJs(phone)}','${escapeJs(name)}')"><i class="fab fa-whatsapp"></i> Reply</button>
-                        <button class="btn-sm btn-danger" onclick="deleteFeedback('${escapeJs(doc.id)}')"><i class="fas fa-trash"></i> Delete</button></div></div>`;
+                        <div class="module-actions"><button class="btn-sm btn-success" onclick="replyWhatsApp(${inlineArgs(phone, name)})"><i class="fab fa-whatsapp"></i> Reply</button>
+                        <button class="btn-sm btn-danger" onclick="deleteFeedback(${inlineArgs(doc.id)})"><i class="fas fa-trash"></i> Delete</button></div></div>`;
                 });
                 c.innerHTML=html||'<div class="empty-state">No feedback found.</div>';
                 const b=document.getElementById('feedbackCount');if(b)b.textContent=docs.length;
@@ -3328,86 +3567,193 @@ KRISHAN TECH & LOTTERY`);
             try{await db.collection('feedback').doc(id).delete();}catch(e){alert('❌ Delete failed: '+e.message);}
         };
 
-        // ---- QR Results: Android-matched schema
-        async function loadLotteryList(){
-            const select=document.getElementById('qrLotterySelect');if(!select)return;
-            try{
-                const snap=await db.collection('lottery_tickets').get();
-                let html='<option value="">-- Select Lottery --</option>';
-                snap.forEach(doc=>{
-                    const d=doc.data(), cfg={...d,id:doc.id};
-                    html+=`<option value="${escapeHtml(doc.id)}" data-config='${escapeHtml(JSON.stringify(cfg))}'>${escapeHtml(d.nameSinhala||d.name||doc.id)}</option>`;
-                });
-                select.innerHTML=html;
-                updateThreeLinesVisibility();
-            }catch(e){console.error(e);select.innerHTML='<option value="">Unable to load lotteries</option>';updateThreeLinesVisibility();}
+function installDrawEditor() {
+    const legacyIds = {
+        'මහජන සම්පත':'MAHAJANA_SAMPATHA','ලග්න වාසනාව':'LAGNA_WASANA','අද කෝටිපති':'ADA_KOTIPATHI',
+        'ශනිදා':'SHANIDA','සුපර් බෝල්':'SUPER_BALL','සුපිරි ධන සම්පත':'SUPIRI_DHANA_SAMPATHA','සුපිරි ධන':'SUPIRI_DHANA_SAMPATHA',
+        'ධන සම්පත':'SUPIRI_DHANA_SAMPATHA','කප්රුක':'KAPRUKA','අද සම්පත':'ADA_SAMPATHA','ජය සම්පත':'JAYA_SAMPATHA',
+        'ජාතික සම්පත':'JATHIKA_SAMPATHA','ගොවිසෙත':'GOVI_SETHA','ධන නිධානය':'DHANA_NIDHANAYA','හඳහන':'HANDAHA',
+        'මෙගා පවර්':'MEGA_POWER','NLB ජය':'NLB_JAYA','ලග්න වාසි':'LAGNA_WASI','ලග්න වාසී':'LAGNA_WASI','සසිරි':'SASIRI','සුබ දවස':'SUBA_DAWASA'
+    };
+    const identifier = (data, id) => legacyIds[data.nameSinhala?.trim()] || legacyIds[data.name?.trim()] ||
+        (/^[A-Z0-9_]+$/.test(id) ? id : data.name?.trim().toUpperCase().replaceAll(' ', '_')) || id;
+    const digitLotteries = new Set(['MAHAJANA_SAMPATHA', 'SUPIRI_DHANA_SAMPATHA', 'NLB_JAYA']);
+    const linesLotteries = new Set(['ADA_SAMPATHA','JAYA_SAMPATHA','JATHIKA_SAMPATHA']);
+    const field = id => document.getElementById(id);
+    const value = id => field(id).value.trim();
+    const select = field('qrLotterySelect');
+    field('qrLagna2').replaceChildren(...[...field('qrLagna1').options].map(option => option.cloneNode(true)));
+    const resultFields = ['qrDrawDate','qrLetter','qrNumbers','qrLagna1','qrLagna2','qrSpecial1','qrSpecial2','qrSpecial3','qrPrizeJson','qrTopLine','qrMidLine','qrBottomLine'];
+    let tickets = new Map();
+    let loaded = null;
+    let busy = false;
+    let preparing = false;
+    const current = () => tickets.get(select.value);
+    const status = (message, error = false) => {
+        field('qrDrawStatus').textContent = message;
+        field('qrDrawStatus').dataset.error = String(error);
+    };
+    function setLoaded(record) {
+        loaded = record;
+        field('qrDeleteDraw').hidden = !record;
+        field('qrSaveDraw').textContent = record ? 'Update draw result' : 'Save draw result';
+    }
+    function clearLoaded() {
+        if (!loaded) return;
+        resultFields.forEach(id => { field(id).value = ''; });
+        field('qrDrawDate').value = colomboDate();
+        field('qrNotifyUsers').checked = false;
+        setLoaded(null);
+        status('');
+    }
+    function updateLines() {
+        const ticket = current();
+        field('webThreeLinesContainer').style.display = ticket && linesLotteries.has(identifier(ticket, ticket.id)) ? 'block' : 'none';
+    }
+    select.addEventListener('change', () => { clearLoaded(); updateLines(); });
+    field('qrDrawNo').addEventListener('input', clearLoaded);
+    async function load() {
+        if (busy || preparing) return;
+        preparing = true;
+        try {
+            const snapshot = await db.collection('lottery_tickets').get();
+            const selection = select.value;
+            tickets = new Map(snapshot.docs.map(doc => [doc.id, {...doc.data(), id: doc.id}]));
+            select.replaceChildren(new Option('Select lottery', ''), ...[...tickets.values()].map(ticket =>
+                new Option(ticket.nameSinhala || ticket.name || ticket.id, ticket.id)));
+            select.value = tickets.has(selection) ? selection : '';
+            if (!select.value) clearLoaded();
+            if (!field('qrDrawDate').value) field('qrDrawDate').value = colomboDate();
+            updateLines();
+        } catch (error) { status(`Lottery list could not be loaded: ${error.message}`, true); }
+        finally { preparing = false; }
+    }
+    async function run(action) {
+        if (busy || preparing) return;
+        busy = true;
+        const controls = document.querySelectorAll('#qrResultsTab button, #qrResultsTab input, #qrResultsTab select, #qrResultsTab textarea');
+        controls.forEach(control => { control.disabled = true; });
+        status('Working…');
+        try { await action(); }
+        catch (error) { status(error.message, true); }
+        finally {
+            busy = false;
+            controls.forEach(control => { control.disabled = false; });
         }
-        function updateThreeLinesVisibility(){
-            const select=document.getElementById('qrLotterySelect');
-            const box=document.getElementById('webThreeLinesContainer');
-            if(!select||!box)return;
-            const selected=select.options[select.selectedIndex];
-            let cfg={};
-            try{cfg=selected?.dataset?.config?JSON.parse(selected.dataset.config):{};}catch(e){cfg={};}
-            const id=(select.value||'').toUpperCase();
-            const name=(cfg.nameSinhala||cfg.name||selected?.textContent||'').toUpperCase();
-            const isThreeLine=
-                id.includes('JAYA')||id.includes('ADA')||id.includes('JATHIKA')||
-                name.includes('JAYA')||name.includes('ADA')||name.includes('JATHIKA')||
-                name.includes('ජය')||name.includes('අද')||name.includes('ජාතික');
-            box.style.display=isThreeLine?'block':'none';
+    }
+    function context() {
+        const ticket = current();
+        const draw = value('qrDrawNo');
+        if (!ticket || !/^\d+$/.test(draw)) throw new Error('Select a lottery and enter the numeric draw number.');
+        const id = identifier(ticket, ticket.id);
+        const parent = db.collection('lottery_results').doc(id);
+        const refs = [...new Set([id, ticket.id])].flatMap(key => [
+            db.collection('lottery_results').doc(key).collection('draws').doc(draw),
+            db.collection('draw_results').doc(`${key}_${draw}`)
+        ]);
+        return {ticket, draw, id, parent, refs, key: refs[0].path};
+    }
+    const revision = docs => JSON.stringify(docs.map(doc => doc.data() || null));
+    const read = (ctx, tx) => Promise.all(ctx.refs.map(ref => tx ? tx.get(ref) : ref.get()));
+    function validateSnapshot(ctx, docs) {
+        if (docs.some(doc => doc.exists) && loaded?.key !== ctx.key) throw new Error('Search for this saved draw first to review its values.');
+        if (loaded?.key === ctx.key && loaded.revision !== revision(docs)) throw new Error('The draw changed. Search again to load its current values.');
+    }
+    window.searchExistingDrawFromWeb = () => run(async () => {
+        const ctx = context();
+        const docs = await read(ctx);
+        const data = docs.find(doc => doc.exists)?.data();
+        if (!data) {
+            clearLoaded();
+            status('No saved draw was found.');
+            return;
         }
-
-        document.getElementById('qrLotterySelect')?.addEventListener('change',updateThreeLinesVisibility);
-
-        window.saveQRResultFromWeb=async function(){
-            const lotteryId=document.getElementById('qrLotterySelect').value;
-            const drawNumber=document.getElementById('qrDrawNo').value.trim();
-            const drawDateStr=document.getElementById('qrDrawDate').value;
-            const letter=document.getElementById('qrLetter').value.trim().toUpperCase();
-            const lagna=document.getElementById('qrLagna1').value;
-            const special1=document.getElementById('qrSpecial1').value.trim();
-            const top=document.getElementById('qrTopLine')?.value.trim().toUpperCase()||'';
-            const mid=document.getElementById('qrMidLine')?.value.trim().toUpperCase()||'';
-            const bot=document.getElementById('qrBottomLine')?.value.trim().toUpperCase()||'';
-            const numbersRaw=document.getElementById('qrNumbers').value.trim();
-            const prizeRaw=document.getElementById('qrPrizeJson').value.trim();
-            const opt=document.querySelector(`#qrLotterySelect option[value="${CSS.escape(lotteryId)}"]`);
-            if(!opt)return alert('Lottery configuration එක හමු නොවීය.');
-            let lottery;try{lottery=JSON.parse(opt.dataset.config);}catch(e){return alert('Lottery configuration JSON දෝෂයකි.');}
-            const isDigitLottery=lotteryId==='MAHAJANA_SAMPATHA'||lotteryId==='SUPIRI_DHANA_SAMPATHA';
-            const lotteryNameUpper=String(lottery.nameSinhala||lottery.name||'').toUpperCase();
-            const isThreeLine=
-                lotteryId.includes('JAYA')||lotteryId.includes('ADA')||lotteryId.includes('JATHIKA')||
-                String(lottery.name||'').toUpperCase().includes('JAYA')||
-                String(lottery.name||'').toUpperCase().includes('ADA')||
-                String(lottery.name||'').toUpperCase().includes('JATHIKA')||
-                lotteryNameUpper.includes('ජය')||lotteryNameUpper.includes('අද')||lotteryNameUpper.includes('ජාතික');
-            // Only these 3 fields are mandatory: Lottery Name, Draw Number and Draw Date.
-            // Every other QR-entry field is optional and may be empty.
-            if(!lotteryId || !drawNumber || !drawDateStr){
-                return alert('කරුණාකර ලොතරැයියේ නම, දිනුම් වාරය සහ දිනය අනිවාර්යෙන් පුරවන්න.');
-            }
-            const winningNumbers=isDigitLottery
-                ? (numbersRaw ? numbersRaw.replace(/[\s,]+/g,'').split('') : [])
-                : (numbersRaw ? numbersRaw.split(/[\s,]+/).filter(Boolean) : []);
-            const timestamp=firebase.firestore.Timestamp.fromDate(new Date(drawDateStr+'T00:00:00'));
-            let prizeStructure=lottery.prizeStructure||null;
-            if(prizeRaw){try{prizeStructure=JSON.parse(prizeRaw);}catch(e){return alert('Prize Structure JSON එක නිවැරදි නැහැ.');}}
-            const data={lotteryName:lottery.name,drawNo:drawNumber,drawDate:timestamp,draw_date:drawDateStr,winningNumbers,winningLetter:letter,winningLagna1:lagna,specialNumbers:special1?[special1]:[],topLine:top,midLine:mid,bottomLine:bot,type:lottery.type,prizeStructure};
-            const batch=db.batch();
-            batch.set(db.collection('lottery_results').doc(lotteryId).collection('draws').doc(drawNumber),data);
-            batch.set(db.collection('draw_results').doc(`${lotteryId}_${drawNumber}`),data);
-            if(lottery.hasLagna&&lagna)batch.set(db.collection('lagna_results').doc(drawDateStr),{date:timestamp,id:drawDateStr,winningLagna:lagna});
-            batch.set(db.collection('results').doc(drawDateStr),{id:drawDateStr,date:timestamp,hasData:true},{merge:true});
-            try{await batch.commit();alert('✅ ප්‍රතිඵල සාර්ථකව සුරැකුණා!');clearQRResultForm();}catch(e){console.error(e);alert('❌ ප්‍රතිඵල සුරැකීමට නොහැකි විය: '+e.message);}
+        const date = getExpiryDateSafe({expiryDate: data.drawDate});
+        const specials = Array.isArray(data.specialNumbers) ? data.specialNumbers : [data.specialNumbers];
+        const values = {
+            qrDrawDate: data.draw_date || (date ? colomboDate(date) : ''), qrLetter: data.winningLetter,
+            qrNumbers: Array.isArray(data.winningNumbers) ? data.winningNumbers.join(' ') : data.winningNumbers,
+            qrLagna1: data.winningLagna1, qrLagna2: data.winningLagna2, qrSpecial1: specials[0], qrSpecial2: specials[1], qrSpecial3: specials[2],
+            qrPrizeJson: data.prizeStructure == null ? '' : JSON.stringify(data.prizeStructure, null, 2),
+            qrTopLine: data.topLine, qrMidLine: data.midLine, qrBottomLine: data.bottomLine
         };
-        function clearQRResultForm(){
-            ['qrDrawNo','qrLetter','qrNumbers','qrSpecial1','qrPrizeJson','qrTopLine','qrMidLine','qrBottomLine'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
-            updateThreeLinesVisibility();
+        for (const [id, entry] of Object.entries(values)) {
+            const control = field(id);
+            if (entry && control.tagName === 'SELECT' && ![...control.options].some(option => option.value === entry)) control.add(new Option(entry, entry));
+            control.value = entry ?? '';
         }
+        setLoaded({key: ctx.key, revision: revision(docs)});
+        status('Saved draw loaded.');
+    });
+    window.saveQRResultFromWeb = () => run(async () => {
+        const ctx = context();
+        const {ticket, draw, id, parent, refs, key} = ctx;
+        const date = value('qrDrawDate');
+        const timestamp = colomboDrawTimestamp(date);
+        const raw = value('qrNumbers');
+        const digit = digitLotteries.has(id);
+        const numbers = digit ? [...raw.replace(/[\s,]+/g, '')] : raw.split(/[\s,]+/).filter(Boolean);
+        if (numbers.some(number => !/^\d+$/.test(number))) throw new Error('Winning numbers must contain only digits.');
+        const prizeText = value('qrPrizeJson');
+        let prizeStructure = Array.isArray(ticket.prizeStructure) ? ticket.prizeStructure : [];
+        if (prizeText) {
+            try { prizeStructure = JSON.parse(prizeText); }
+            catch { throw new Error('Prize tiers must be valid JSON.'); }
+            if (!Array.isArray(prizeStructure) || prizeStructure.some(tier => !tier || typeof tier !== 'object' || Array.isArray(tier))) {
+                throw new Error('Use a JSON array of prize tiers.');
+            }
+        }
+        const lagna = value('qrLagna1');
+        const name = ticket.name || ticket.nameSinhala || id;
+        const data = {
+            lotteryName: name, drawNo: draw, draw_number: draw, draw_date: date, drawDate: timestamp,
+            winningNumbers: numbers, winningLetter: value('qrLetter').toUpperCase(), winningLagna1: lagna, winningLagna2: value('qrLagna2'),
+            specialNumbers: ['qrSpecial1','qrSpecial2','qrSpecial3'].map(value).filter(Boolean),
+            topLine: value('qrTopLine').toUpperCase(), midLine: value('qrMidLine').toUpperCase(), bottomLine: value('qrBottomLine').toUpperCase(),
+            type: ticket.type || 'DLB', prizeStructure, matchFromStart: ticket.matchingLogic === 'IN_ORDER',
+            matchAnyOrder: (ticket.matchingLogic || 'ANY_ORDER') === 'ANY_ORDER'
+        };
+        const notify = field('qrNotifyUsers').checked;
+        await db.runTransaction(async tx => {
+            const docs = await read(ctx, tx);
+            validateSnapshot(ctx, docs);
+            const lagnaRef = ticket.hasLagna && lagna ? db.collection('lagna_results').doc(date) : null;
+            const savedLagna = lagnaRef ? (await tx.get(lagnaRef)).data()?.winningLagna : null;
+            if (savedLagna && savedLagna !== lagna) throw new Error('Another Lagna result exists for this date. Verify the official result before continuing.');
+            tx.set(parent, {id, name}, {merge: true});
+            refs.forEach((ref, index) => {
+                if (index < 2 || docs[index].exists) tx.set(ref, data, {merge: true});
+            });
+            if (lagnaRef && !savedLagna) tx.set(lagnaRef, {
+                id: date, date: timestamp, lotteryName: name, winningLagna: lagna, expireAt: lagnaExpiry(date)
+            }, {merge: true});
+            tx.set(db.collection('results').doc(date), {id: date, date: timestamp, hasData: true}, {merge: true});
+            if (notify) stageLotteryResultNotification(tx, date);
+        });
+        field('qrNotifyUsers').checked = false;
+        setLoaded(null);
+        status('Draw saved. Search again to review or edit the saved draw.');
+    });
+    window.deleteQRDrawFromWeb = () => run(async () => {
+        const ctx = context();
+        if (loaded?.key !== ctx.key) throw new Error('Search and review the saved draw before deleting it.');
+        if (!confirm(`Delete draw ${ctx.draw} for ${ctx.ticket.name || ctx.id}?`)) {
+            status('Delete cancelled.');
+            return;
+        }
+        await db.runTransaction(async tx => {
+            const docs = await read(ctx, tx);
+            validateSnapshot(ctx, docs);
+            docs.filter(doc => doc.exists).forEach(doc => tx.delete(doc.ref));
+        });
+        clearLoaded();
+        field('qrDrawNo').value = '';
+        status('Draw deleted.');
+    });
+    return {load, identifier};
+}
 
-
+        document.getElementById('mjDate').addEventListener('change', loadMahajanaData);
         // ---- Manual Result Check (Android QR data verification)
         async function loadManualSearchLotteryList(){
             const select=document.getElementById('searchLotterySelect'); if(!select)return;
@@ -3416,7 +3762,7 @@ KRISHAN TECH & LOTTERY`);
                 let html='<option value="ALL">සියලුම ලොතරැයි</option>';
                 snap.forEach(doc=>{
                     const d=doc.data();
-                    html+=`<option value="${escapeHtml(doc.id)}">${escapeHtml(d.nameSinhala||d.name||doc.id)}</option>`;
+                    html+=`<option value="${escapeHtml(doc.id)}" data-canonical="${escapeHtml(drawEditor.identifier(d,doc.id))}">${escapeHtml(d.nameSinhala||d.name||doc.id)}</option>`;
                 });
                 select.innerHTML=html;
             }catch(e){console.error('Manual search lottery load failed',e);}
@@ -3434,15 +3780,25 @@ KRISHAN TECH & LOTTERY`);
             if(!dateStr){c.innerHTML='<div class="error-state">කරුණාකර දිනයක් තෝරන්න.</div>';return;}
             c.innerHTML='<div class="loading"><i class="fas fa-spinner fa-spin"></i> ප්‍රතිඵල සොයමින් පවතී...</div>';
             try{
-                let snap;
-                if(lotteryId==='ALL'){
-                    snap=await db.collectionGroup('draws').where('draw_date','==',dateStr).get();
-                }else{
-                    snap=await db.collection('lottery_results').doc(lotteryId).collection('draws').where('draw_date','==',dateStr).get();
+                let docs;
+                if (lotteryId === 'ALL') {
+                    docs = (await db.collectionGroup('draws').where('draw_date','==',dateStr).get()).docs;
+                } else {
+                    const canonical = document.getElementById('searchLotterySelect').selectedOptions[0]?.dataset.canonical || lotteryId;
+                    const matches = await Promise.all([...new Set([canonical, lotteryId])].map(id =>
+                        db.collection('lottery_results').doc(id).collection('draws').where('draw_date','==',dateStr).get()));
+                    docs = matches.flatMap(snapshot => snapshot.docs);
                 }
-                if(snap.empty){c.innerHTML='<div class="empty-state">මෙම දිනයට ප්‍රතිඵල හමු නොවීය.</div>';return;}
-                let rows=[];
-                snap.forEach(doc=>rows.push({id:doc.id,d:doc.data()}));
+                if (!docs.length) { c.innerHTML='<div class="empty-state">මෙම දිනයට ප්‍රතිඵල හමු නොවීය.</div>';return; }
+                const seen = new Set();
+                const rows = [];
+                for (const doc of docs) {
+                    const data = doc.data();
+                    const key = `${data.lotteryName || doc.ref.parent.parent.id}/${doc.id}`;
+                    if (seen.has(key)) continue;
+                    seen.add(key);
+                    rows.push({id: doc.id, d: data});
+                }
                 rows.sort((a,b)=>String(a.d.lotteryName||'').localeCompare(String(b.d.lotteryName||'')));
                 c.innerHTML=rows.map(({id,d})=>{
                     const nums=manualArray(d.winningNumbers);
@@ -3464,124 +3820,868 @@ KRISHAN TECH & LOTTERY`);
             }catch(e){console.error(e);c.innerHTML='<div class="error-state">දෝෂයකි: '+manualSafe(e.message)+'</div>';}
         };
 
-        // Search an existing draw and fill the QR result form for editing
-        window.searchExistingDrawFromWeb=async function(){
-            const lotteryId=document.getElementById('qrLotterySelect')?.value;
-            const drawNo=document.getElementById('qrDrawNo')?.value?.trim();
-            if(!lotteryId||!drawNo){ alert('කරුණාකර ප්‍රථමයෙන් ලොතරැයිය සහ වාර අංකය ඇතුළත් කරන්න.'); return; }
-            try{
-                const ref=db.collection('lottery_results').doc(lotteryId).collection('draws').doc(String(drawNo));
-                const snap=await ref.get();
-                if(!snap.exists){ alert('මෙම වාර අංකය සඳහා දත්ත හමු නොවීය.'); return; }
-                const d=snap.data()||{};
-                const set=(id,val)=>{const el=document.getElementById(id);if(el)el.value=val??'';};
-                set('qrDrawDate',d.draw_date||d.drawDate||'');
-                set('qrLetter',d.winningLetter||'');
-                const nums=Array.isArray(d.winningNumbers)?d.winningNumbers.join(' '):(d.winningNumbers||'');
-                set('qrNumbers',nums);
-                set('qrLagna1',d.winningLagna1||'');
-                set('qrTopLine',d.topLine||''); set('qrMidLine',d.midLine||''); set('qrBottomLine',d.bottomLine||'');
-                const specials=Array.isArray(d.specialNumbers)?d.specialNumbers:(d.specialNumbers?[d.specialNumbers]:[]);
-                set('qrSpecial1',specials[0]||'');
-                if(d.prizeStructure) set('qrPrizeJson',JSON.stringify(d.prizeStructure,null,2)); else set('qrPrizeJson','');
-                const btn=document.querySelector('[onclick="saveQRResultFromWeb()"]');
-                if(btn)btn.innerHTML='<i class="fas fa-sync-alt"></i> Update Draw Result';
-                alert('පැරණි දත්ත සොයාගත්තා. දැන් ඔබට ඒවා වෙනස් කර Update කළ හැකියි.');
-            }catch(e){console.error(e);alert('දෝෂයකි: '+e.message);}
+
+function installAdminModules() {
+    const listOptions = (values) => Array.isArray(values) ? values : values.split('|');
+    const textField = (name, label, options = {}) => ({name, label, ...options});
+    const choice = (name, label, options, initial) => textField(name, label, {type: 'select', options: listOptions(options), initial});
+    const number = (name, label, initial = 0) => textField(name, label, {type: 'number', min: 0, initial, required: true});
+    const check = (name, label, initial = false) => textField(name, label, {type: 'checkbox', initial});
+    const formArea = (name, label, options = {}) => textField(name, label, {type: 'textarea', wide: true, ...options});
+    const required = (name, label) => textField(name, label, {required: true});
+    const dateStamp = (value) => getExpiryDateSafe({expiryDate: value});
+    const money = new Intl.NumberFormat('en-LK', {style: 'currency', currency: 'LKR'});
+    const dateTime = new Intl.DateTimeFormat('en-LK', {dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Colombo'});
+    const safeLink = (value) => {
+        try {
+            const url = new URL(value);
+            return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
+        } catch { return ''; }
+    };
+    const stringList = (value) => [...new Set(value.split(/[,\n]+/).map(x => x.trim()).filter(Boolean))];
+    const validId = (value) => /^[A-Z0-9][A-Z0-9_]{0,95}$/.test(value);
+    const stamp = () => firebase.firestore.FieldValue.serverTimestamp();
+    const fieldHtml = (field, value) => {
+        const {name, label, type = 'text', min, required, wide, accept, readOnly, options} = field;
+        const common = `name="${name}" ${required ? 'required' : ''} ${readOnly ? 'readonly' : ''}`;
+        let control;
+        if (type === 'select') {
+            control = `<select ${common}>${options.map(option => {
+                const [key, label] = Array.isArray(option) ? option : [option, option];
+                return `<option value="${escapeHtml(key)}"${String(value) === key ? ' selected' : ''}>${escapeHtml(label)}</option>`;
+            }).join('')}</select>`;
+        } else if (type === 'checkbox') {
+            control = `<input type="checkbox" ${common} ${value ? 'checked' : ''}>`;
+        } else if (type === 'textarea') {
+            control = `<textarea ${common} rows="${field.rows || 4}">${escapeHtml(value)}</textarea>`;
+        } else {
+            control = `<input ${common} type="${type}" ${min === undefined ? '' : `min="${min}"`} ${accept ? `accept="${accept}"` : ''} ${type === 'file' ? '' : `value="${escapeHtml(value)}"`}>`;
+        }
+        return `<label class="${wide ? 'admin-wide' : ''} ${type === 'checkbox' ? 'admin-check' : ''}">${control.startsWith('<input type="checkbox"') ? control + escapeHtml(label) : escapeHtml(label) + control}</label>`;
+    };
+    const button = (label, action, style = 'outline') =>
+        `<button type="button" class="btn btn-${style}" data-admin-action="${action}">${label}</button>`;
+
+    function createPanel(tab, description, onLoad) {
+        const host = document.getElementById(`${tab}Tab`);
+        host.innerHTML = `<header class="admin-heading"><h2>${escapeHtml(adminTitles[tab])}</h2><p>${escapeHtml(description)}</p></header>
+            <div class="admin-toolbar">
+                <input type="search" data-admin-search aria-label="Search records" placeholder="Search records">
+                ${button('Refresh', 'refresh')}
+            </div>
+            <div class="admin-status" role="status" aria-live="polite"></div>
+            <div data-admin-body></div>`;
+        const status = host.querySelector('.admin-status');
+        const search = host.querySelector('[data-admin-search]');
+        const content = host.querySelector('[data-admin-body]');
+        let busy = false;
+        const show = (message, error = false) => {
+            status.textContent = message;
+            status.dataset.error = String(error);
+        };
+        const run = async (work, message = 'Working…') => {
+            if (busy) return;
+            busy = true;
+            host.setAttribute('aria-busy', 'true');
+            show(message);
+            try { await work(); }
+            catch (error) { show(error.message || 'The operation failed.', true); }
+            finally {
+                busy = false;
+                host.removeAttribute('aria-busy');
+            }
+        };
+        const filter = () => {
+            const query = search.value.trim().toLocaleLowerCase();
+            let visible = 0;
+            const rows = content.querySelectorAll('tbody tr[data-index]');
+            rows.forEach(row => {
+                row.hidden = !row.textContent.toLocaleLowerCase().includes(query);
+                visible += Number(!row.hidden);
+            });
+            const count = content.querySelector('[data-admin-count]');
+            if (count) count.textContent = `${visible} / ${rows.length}`;
+            const empty = content.querySelector('[data-admin-empty]');
+            if (empty) empty.hidden = visible > 0;
+        };
+        search.addEventListener('input', filter);
+        const refresh = () => run(() => onLoad(panel), 'Loading…');
+        host.querySelector('[data-admin-action="refresh"]').addEventListener('click', refresh);
+        const panel = {host, content, show, run, filter, refresh, isBusy: () => busy};
+        return panel;
+    }
+
+    function renderTable(columns, rows) {
+        return `<div class="admin-table"><table><thead><tr>${columns.map(label =>
+            `<th scope="col">${escapeHtml(label)}</th>`).join('')}</tr></thead><tbody>${
+            rows.map((cells, index) => `<tr data-index="${index}">${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')
+        }</tbody></table><p class="empty-state" data-admin-empty hidden>No matching records.</p></div>
+        <p class="admin-status" data-admin-count></p>`;
+    }
+
+    function installEditor(tab, config) {
+        let records = [];
+        let selected = null;
+        const panel = createPanel(tab, config.description, load);
+        panel.content.innerHTML = `<form class="admin-form" hidden></form><div class="admin-editor-actions">${
+            config.create ? button(config.create, 'create', 'primary') : ''
+        }</div><div data-admin-records></div>`;
+        const form = panel.content.querySelector('form');
+        const actions = panel.content.querySelector('.admin-editor-actions');
+        const table = panel.content.querySelector('[data-admin-records]');
+        const close = () => {
+            selected = null;
+            form.hidden = true;
+            form.replaceChildren();
+            actions.hidden = false;
         };
 
-        // ---- Tab-specific lazy loading
-        function loadTabData(tab){
-            if(tab==='dashboard')loadExpiringSoonUsers();
-            if(tab==='qrResults')loadLotteryList();
-            if(tab==='winningNumbers')loadManualSearchLotteryList();
-            if(tab==='jackpots'){loadJackpots();loadMahajanaData();}
-            if(tab==='announcements')loadAnnouncement();
-            if(tab==='specialImage')loadAnnouncement();
-            if(tab==='majorWins'){setDefaultMajorWinDate();toggleCustomAmount();loadMajorWins();}
-            if(tab==='addWinner'){setDefaultSuperWinnerDate();loadAgentsForWinners();}
-            if(tab==='assistants')loadAllAssistants();
-            if(tab==='feedback')loadFeedback();
-            if(tab==='settings')loadWebSettings();
+        async function load() {
+            records = await config.load();
+            const columns = config.columns.map(([label]) => label).concat('Actions');
+            const rows = records.map(record => config.columns.map(([, value]) => escapeHtml(value(record) ?? '—')).concat(
+                `<div class="admin-actions">${button('Edit', 'edit')}${
+                    config.extra?.(record) || ''
+                }${config.remove ? button('Delete', 'delete', 'danger') : ''}</div>`
+            ));
+            table.innerHTML = renderTable(columns, rows);
+            panel.filter();
+            panel.show('');
         }
 
-        // ==================== TAB SWITCHING (ROBUST) ====================
-        function switchTab(tab) {
-            console.log('🔄 Switching to tab:', tab);
-
-            // Hide all tab contents
-            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-
-            // Remove active from all main tabs
-            document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
-
-            // Activate the target tab content
-            const targetContent = document.getElementById(tab + 'Tab');
-            if (targetContent) {
-                targetContent.classList.add('active');
-                console.log('✅ Activated:', tab + 'Tab');
-            } else {
-                console.error('❌ Tab not found:', tab + 'Tab');
-                alert('Error: Tab not found!');
-                return;
-            }
-
-            // Activate corresponding main tab button
-            const tabButton = document.querySelector(`.main-tab[data-tab="${tab}"]`);
-            if (tabButton) {
-                tabButton.classList.add('active');
-            }
-
-            // Update page title
-            const labelMap = {
-                dashboard: '📊 Dashboard',
-                payments: '💰 Payment Requests',
-                users: '👥 All Users',
-                active: '✅ Active Users',
-                resultsUpload: '📤 Upload Results',
-                 qrResults: '📷 QR Results Entry',
-                 jackpots: '💰 Jackpots & Mahajana',
-                 announcements: '📢 Announcements',
-                 majorWins: '🏆 Major Wins Management',
-                 assistants: '🛡️ Assistants & Trust Score',
-                 feedback: '💬 User Feedback',
-                 settings: '⚙️ System Settings'
-            };
-            document.getElementById('pageTitle').innerHTML = labelMap[tab] || 'Dashboard';
-
-            // Load data required by the selected module.
-            // These modules are intentionally lazy-loaded so opening one tab
-            // always triggers its Firebase read instead of leaving it empty.
-            try { loadTabData(tab); } catch (e) { console.error('Tab data load error:', e); }
-
-            // Special actions for resultsUpload
-            if (tab === 'resultsUpload') {
-                setDefaultResultUploadDate();
-                loadResultsManager();
-            }
+        function open(record, trigger) {
+            const fields = typeof config.fields === 'function' ? config.fields(record) : config.fields;
+            selected = {record, fields};
+            form.innerHTML = `<h3>${escapeHtml(record ? `Edit ${config.label(record)}` : config.create)}</h3>
+                <div class="admin-grid">${fields.map(field => fieldHtml(field, record?.[field.name] ?? field.initial ?? '')).join('')}</div>
+                <div class="admin-actions"><button class="btn btn-primary" type="submit">Save</button>${button('Cancel', 'cancel')}</div>`;
+            form.hidden = false;
+            actions.hidden = true;
+            form.elements[0]?.focus();
+            if (trigger) form.scrollIntoView({block: 'nearest'});
         }
 
-        // Expose to global
-        window.switchTab = switchTab;
+        panel.content.addEventListener('click', (event) => {
+            const control = event.target.closest('[data-admin-action]');
+            if (!control || panel.isBusy()) return;
+            const action = control.dataset.adminAction;
+            if (action === 'create') return open(null);
+            if (action === 'cancel') return close();
+            const record = records[Number(control.closest('tr')?.dataset.index)];
+            if (!record) return;
+            if (action === 'edit') return open(record, control);
+            if (action === 'delete' && confirm(`Delete ${config.label(record)}?`)) {
+                panel.run(async () => {
+                    await config.remove(record);
+                    if (selected?.record?.id === record.id) close();
+                    panel.show('Deleted. Refreshing records…');
+                    await load();
+                    panel.show('Deleted.');
+                }, 'Deleting…');
+            }
+        });
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (!selected || panel.isBusy()) return;
+            const {record, fields} = selected;
+            panel.run(async () => {
+                const values = Object.fromEntries(fields.map(({name, type, required}) => {
+                    const control = form.elements.namedItem(name);
+                    let value;
+                    if (type === 'checkbox') value = control.checked;
+                    else if (type === 'file') value = control.files[0];
+                    else if (type === 'number') value = control.value === '' ? null : Number(control.value);
+                    else value = control.value.trim();
+                    if (required && (value === '' || value === null)) throw new Error('Complete the required fields.');
+                    return [name, value];
+                }));
+                await config.save(values, record, panel.show);
+                close();
+                panel.show('Saved. Refreshing records…');
+                await load();
+                panel.show('Saved.');
+            }, 'Saving…');
+        });
+        return panel.refresh;
+    }
 
-        // ==================== MAIN TABS CLICK HANDLER ====================
-        document.querySelectorAll('.main-tab').forEach(tab => {
-            tab.addEventListener('click', function(e) {
-                const tabName = this.dataset.tab;
-                switchTab(tabName);
+    const readCollection = async (query) => (await query.get()).docs.map(doc => ({...doc.data(), id: doc.id, ref: doc.ref}));
+    const byName = (records) => records.sort((a, b) => String(a.name || a.lotteryName || a.id).localeCompare(String(b.name || b.lotteryName || b.id)));
+    const named = (record) => record.name || record.id;
+    const removeDoc = (record) => record.ref.delete();
+    const agents = db.collection('agents');
+    const refreshAgents = installEditor('agents', {
+        description: 'Manage the agent directory shown in the Android app.',
+        create: 'Add agent',
+        label: named,
+        columns: [['Name', named], ['City', r => r.city], ['Phone', r => r.phoneNumber], ['Fee', r => r.fee]],
+        fields: [required('name', 'Agent name'), required('city', 'City'), textField('phoneNumber', 'Phone', {type: 'tel', required: true}), required('fee', 'Fee')],
+        load: async () => byName(await readCollection(agents)),
+        save: (values, record) => record ? record.ref.update(values) : agents.add(values),
+        remove: removeDoc
+    });
+    const refreshLuckyAgents = installEditor('luckyAgents', {
+        description: 'Review agents with recorded major wins and update their published totals.',
+        label: named,
+        columns: [['Name', named], ['Wins', r => r.majorWinsCount], ['Highest win', r => money.format(r.maxWinValue || 0)], ['Total wins', r => money.format(r.totalWinValue || 0)]],
+        fields: [number('majorWinsCount', 'Number of major wins'), number('maxWinValue', 'Highest win (Rs.)'), number('totalWinValue', 'Total winnings (Rs.)')],
+        load: async () => byName(await readCollection(agents.where('majorWinsCount', '>', 0))),
+        save: (values, record) => record.ref.update(values)
+    });
+
+    const catalogue = db.collection('lottery_tickets');
+    const refreshLotteries = installEditor('lotteries', {
+        description: 'Manage NLB and DLB tickets, number formats and app prize tiers.',
+        create: 'Add lottery',
+        label: named,
+        columns: [['Lottery ID', r => r.id], ['English', r => r.name], ['Sinhala', r => r.nameSinhala], ['Board', r => r.type], ['Main numbers', r => r.mainCount]],
+        fields: record => [
+            textField('id', 'Canonical ID (e.g. MAHAJANA_SAMPATHA)', {required: true, readOnly: Boolean(record)}), required('name', 'English name'),
+            required('nameSinhala', 'Sinhala name'), choice('type', 'Board', 'NLB|DLB', 'NLB'), {...number('mainCount', 'Main number count', 4), min: 1},
+            choice('matchingLogic', 'Matching', 'IN_ORDER|ANY_ORDER', 'ANY_ORDER'), choice('numberFormat', 'Number format', 'SIMPLE|JS|NLB_ADA_SAMPATHA', 'SIMPLE'),
+            number('bonus1Length', 'Bonus 1 length'), number('bonus2Length', 'Bonus 2 length'), check('hasLagna', 'Has Lagna'), check('hasLetter', 'Has letter', true),
+            formArea('prizeJson', 'Prize tiers (JSON array)', {initial: JSON.stringify(record?.prizeStructure ?? [], null, 2), rows: 8})
+        ],
+        load: async () => byName(await readCollection(catalogue)),
+        save: async ({prizeJson, ...values}, record) => {
+            const id = record?.id || values.id.toUpperCase().replace(/\s+/g, '_');
+            if (!record && !validId(id)) throw new Error('Use an uppercase canonical ID with letters, digits and underscores.');
+            let prizeStructure;
+            try { prizeStructure = JSON.parse(prizeJson || '[]'); }
+            catch { throw new Error('Prize tiers must be valid JSON.'); }
+            if (!Array.isArray(prizeStructure) || !prizeStructure.every(tier =>
+                tier && Number.isInteger(tier.matchCount) && tier.matchCount >= 0 &&
+                typeof tier.prizeAmount === 'number' && Number.isFinite(tier.prizeAmount) && tier.prizeAmount >= 0)) {
+                throw new Error('Each prize tier needs a non-negative integer matchCount and a non-negative numeric prizeAmount.');
+            }
+            const data = {...values, id, name: values.name.toUpperCase().replace(/\s+/g, '_'), prizeStructure};
+            if (record) return record.ref.set(data, {merge: true});
+            const ref = catalogue.doc(id);
+            await db.runTransaction(async transaction => {
+                if ((await transaction.get(ref)).exists) throw new Error('That lottery ID already exists. Select Edit to update it.');
+                transaction.set(ref, data);
             });
-        });
+        },
+        remove: removeDoc
+    });
 
-        // ==================== AUTO-LOGIN ====================
-        auth.onAuthStateChanged(async (user) => {
-            if (user) {
-                document.getElementById('loginSection').style.display = 'none';
-                document.getElementById('dashboardContent').style.display = 'block';
-                await loadAllData();
-                // Default to dashboard
-                switchTab('dashboard');
+    const rules = db.collection('lottery_parser_rules');
+    const refreshParser = installEditor('parser', {
+        description: 'Edit the QR matching rules used by the Android app. Test scanning in the app after saving.',
+        create: 'Add parser rule',
+        label: r => r.lotteryName || r.id,
+        columns: [['Lottery', r => r.lotteryName], ['Format', r => r.formatType], ['Keywords', r => r.keywords?.join(', ')], ['Active', r => r.isActive === false ? 'No' : 'Yes']],
+        fields: record => [
+            required('lotteryName', 'Lottery name'), formArea('keywordList', 'Keywords (comma or new line)', {initial: record?.keywords?.join(', ')}),
+            formArea('aliasList', 'Aliases (comma or new line)', {initial: record?.aliases?.join(', ')}),
+            choice('formatType', 'QR format', 'STANDARD|SUPER_BALL|DIGIT|THREE_LINE|WASI|SASIRI|KAPRUKA|DHANA_NIDHANAYA|MEGA_POWER|SUBA_DAWASA', 'STANDARD'),
+            number('numberCount', 'Main number count', 4), number('extraBonusCount', 'Extra bonus count'),
+            choice('bonusPosition', 'Bonus position', 'END|START|AFTER_LETTER', 'END'), number('bonusDigitLength', 'Bonus digit length', 3),
+            textField('letterPosition', 'Letter position', {initial: 'BEFORE_NUMBERS'}),
+            textField('lagnaPosition', 'Lagna position', {initial: 'BEFORE_NUMBERS'}),
+            {...number('drawFrom', 'From draw'), required: false, initial: ''}, {...number('drawTo', 'To draw'), required: false, initial: ''},
+            choice('superNumberPosition', 'Super number position', 'NONE|FIRST|LAST', 'NONE'),
+            number('specialNumberLength', 'Special number length'), check('hasLetter', 'Has letter', true), check('hasLagna', 'Has Lagna'),
+            check('useUrlFallback', 'Allow URL fallback', true), check('isActive', 'Active', true)
+        ],
+        load: async () => byName(await readCollection(rules)),
+        save: ({keywordList, aliasList, ...values}, record) => {
+            if (values.drawFrom !== null && values.drawTo !== null && values.drawFrom > values.drawTo) throw new Error('The last draw must be at or after the first draw.');
+            const ref = record?.ref || rules.doc();
+            return ref.set({...values, id: ref.id, keywords: stringList(keywordList), aliases: stringList(aliasList), updatedAt: Date.now()}, {merge: true});
+        },
+        remove: removeDoc
+    });
+
+    const prizeDoc = db.collection('app_config').doc('prize_pdf_links');
+    const pdfIds = 'MAHAJANA_SAMPATHA GOVI_SETHA MEGA_POWER DHANA_NIDHANAYA WASI KAPRUKA SHANIDA SUPER_BALL LAGNA_WASANA HANDAHA SUBA_DAWASA ADA_KOTIPATHI JAYAVI JAYODA SASIRI SUPIRI_DHANA_SAMPATHA LAGNA_WASI AYUBO SPECIAL_LOTTERY_1 SPECIAL_LOTTERY_2'.split(' ');
+    const uploadAsset = async (file, path, contentType, report) => {
+        const task = storage.ref(path).put(file, {contentType});
+        await new Promise((resolve, reject) => task.on('state_changed', state => {
+            report(`Uploading ${Math.round(state.bytesTransferred / state.totalBytes * 100)}%…`);
+        }, reject, resolve));
+        return task.snapshot.ref.getDownloadURL();
+    };
+    const refreshPrizePdfs = installEditor('prizePdfs', {
+        description: 'Upload a prize PDF or set its public web link for a lottery.',
+        label: r => r.id,
+        columns: [['Lottery ID', r => r.id], ['PDF', r => r.url ? 'Available' : 'No link']],
+        fields: [textField('url', 'HTTP(S) PDF link', {type: 'url', wide: true}), textField('file', 'Upload PDF', {type: 'file', accept: 'application/pdf,.pdf', wide: true})],
+        extra: record => safeLink(record.url) ? `<a class="btn" href="${escapeHtml(safeLink(record.url))}" target="_blank" rel="noopener noreferrer">Open PDF</a>` : '',
+        load: async () => {
+            const data = (await prizeDoc.get()).data() || {};
+            return [...new Set([...pdfIds, ...Object.keys(data).filter(validId)])].map(id => ({id, url: data[id] || ''}));
+        },
+        save: async ({url, file}, record, report) => {
+            if (file) {
+                if (await file.slice(0, 5).text() !== '%PDF-') throw new Error('Select a valid PDF file.');
+                // Each upload gets its own URL so a failed config write cannot replace the published file.
+                url = await uploadAsset(file, `prize_pdfs/${record.id}_${prizeDoc.parent.doc().id}.pdf`, 'application/pdf', report);
             }
+            if (!safeLink(url)) throw new Error('Enter an HTTP(S) link or choose a PDF.');
+            await prizeDoc.set({[record.id]: url}, {merge: true});
+        }
+    });
+
+    const videos = db.collection('videos');
+    const refreshVideos = installEditor('videos', {
+        description: 'Upload videos, approve pending videos, and manage app listings.',
+        create: 'Upload video',
+        label: r => r.title || r.id,
+        columns: [['Title', r => r.title], ['Description', r => r.description], ['Status', r => r.status], ['Date', r => dateStamp(r.timestamp) ? dateTime.format(dateStamp(r.timestamp)) : '—']],
+        fields: record => [
+            required('title', 'Title'), formArea('description', 'Description'),
+            choice('status', 'Status', 'active|pending', 'active'),
+            ...(!record ? [textField('file', 'Video file', {type: 'file', accept: 'video/*', wide: true, required: true})] : [])
+        ],
+        extra: record => safeLink(record.videoUrl) ? `<a class="btn" href="${escapeHtml(safeLink(record.videoUrl))}" target="_blank" rel="noopener noreferrer">Play</a>` : '',
+        load: () => readCollection(videos.orderBy('timestamp', 'desc').limit(250)),
+        save: async ({file, ...values}, record, report) => {
+            if (record) return record.ref.update(values);
+            if (!file?.type.startsWith('video/')) throw new Error('Select a video file.');
+            const ref = videos.doc();
+            const ext = file.name.split('.').at(-1).toLowerCase();
+            const videoUrl = await uploadAsset(file, `videos/video_${ref.id}.${/^[a-z0-9]{2,5}$/.test(ext) ? ext : 'mp4'}`, file.type, report);
+            await ref.set({...values, id: ref.id, videoUrl, timestamp: stamp()});
+        },
+        remove: removeDoc
+    });
+
+    const logs = createPanel('resultLogs', 'Review the 250 most recent result views, downloads, prints and shares.', async panel => {
+        const rows = await readCollection(db.collection('result_access_logs').orderBy('timestamp', 'desc').limit(250));
+        panel.content.innerHTML = renderTable(['Time (Sri Lanka)', 'Action', 'Name', 'Registration', 'Phone', 'Draw date', 'File', 'Tag'],
+            rows.map(row => [dateStamp(row.timestamp) ? dateTime.format(dateStamp(row.timestamp)) : '—', row.action, row.fullName, row.regNo,
+                row.phone, row.resultDate, row.fileType, row.stealthTag].map(value => escapeHtml(value || '—'))));
+        panel.filter();
+        panel.show('');
+    });
+
+    return {agents: refreshAgents, luckyAgents: refreshLuckyAgents, lotteries: refreshLotteries, parser: refreshParser,
+        prizePdfs: refreshPrizePdfs, videos: refreshVideos, resultLogs: logs.refresh};
+}
+
+function installSettings() {
+    const config = db.collection('settings').doc('app_config');
+    const panel = document.getElementById('settingsTab');
+    panel.innerHTML = `<header class="admin-heading"><h2>App settings</h2><p>Control home screen messages, subscriptions, Android releases and notifications.</p></header>
+        <form class="admin-form">
+            <h3>Home screen & subscriptions</h3>
+            <div class="admin-grid">
+                <label class="admin-wide">Lucky message<input name="lucky_message"></label>
+                <label>Marquee (default)<input name="marquee_text"></label>
+                <label>Marquee (Sinhala)<input name="marquee_text_si"></label>
+                <label>Marquee (Tamil)<input name="marquee_text_ta"></label>
+                <label>Monthly price (Rs.)<input type="number" min="0.01" step="0.01" name="monthly_price" required></label>
+                <label class="admin-check"><input name="show_ocr_scan" type="checkbox"> Show OCR scan</label>
+            </div>
+            <div class="admin-actions"><button type="submit" class="btn btn-primary">Save settings</button><button type="button" class="btn" id="refreshAppSettings">Reload</button></div>
+            <p class="admin-status" role="status"></p>
+        </form>
+        <div class="admin-utilities">
+            <form class="admin-form">
+                <h3>Android release</h3>
+                <div class="admin-grid">
+                    <label>Minimum version code<input type="number" min="1" step="1" name="min_version_code" required></label>
+                    <label>Latest version code<input type="number" min="1" step="1" name="latest_version_code" required></label>
+                    <label class="admin-wide">Version name<input name="latest_version_name"></label>
+                    <label class="admin-wide">Download link<input type="url" name="app_download_link"></label>
+                    <label class="admin-wide">APK upload<input type="file" name="apk" accept=".apk,application/vnd.android.package-archive"></label>
+                    <label class="admin-wide">Release notes<textarea name="release_notes" rows="3"></textarea></label>
+                </div>
+                <div class="admin-actions"><button type="submit" class="btn btn-primary">Save release</button></div>
+                <p class="admin-status" role="status"></p>
+            </form>
+            <form class="admin-form">
+                <h3>App notification</h3>
+                <div class="admin-grid">
+                    <label class="admin-wide">Title<input name="title" required maxlength="120"></label>
+                    <label class="admin-wide">Message<textarea name="message" required maxlength="1000" rows="5"></textarea></label>
+                </div>
+                <div class="admin-actions"><button type="submit" class="btn btn-primary">Queue notification</button></div>
+                <p class="admin-status" role="status"></p>
+            </form>
+        </div>`;
+    const [home, release, notification] = panel.querySelectorAll('form');
+    const stamp = () => firebase.firestore.FieldValue.serverTimestamp();
+    const status = (form, message, error = false) => {
+        const target = form.querySelector('.admin-status');
+        target.textContent = message;
+        target.dataset.error = String(error);
+    };
+    const fields = (form, values) => Object.entries(values).forEach(([name, value]) => {
+        const control = form.elements.namedItem(name);
+        if (control.type === 'checkbox') control.checked = value === true;
+        else control.value = value;
+    });
+    let loaded = false;
+    let editing = 0;
+    async function load(force = false) {
+        if (!force && loaded) return;
+        loaded = false;
+        status(home, 'Loading settings…');
+        try {
+            const s = (await config.get()).data() || {};
+            const minimum = s.min_version_code ?? s.minVersion ?? s.minAppVersion ?? 1;
+            fields(home, {
+                lucky_message: s.lucky_message ?? s.luckyMessage ?? s.luckyMsg ?? '',
+                marquee_text: s.marquee_text ?? s.marqueeText ?? '',
+                marquee_text_si: s.marquee_text_si ?? '',
+                marquee_text_ta: s.marquee_text_ta ?? '',
+                monthly_price: s.monthly_price ?? s.monthlyPrice ?? 500,
+                show_ocr_scan: s.show_ocr_scan ?? true
+            });
+            fields(release, {
+                min_version_code: minimum, latest_version_code: s.latest_version_code ?? minimum,
+                latest_version_name: s.latest_version_name ?? '', app_download_link: s.app_download_link ?? '',
+                release_notes: s.release_notes ?? ''
+            });
+            loaded = true;
+            status(home, '');
+        } catch (error) { status(home, `Settings could not be loaded: ${error.message}`, true); }
+    }
+    document.getElementById('refreshAppSettings').addEventListener('click', () => { if (!editing) load(true); });
+    function onSubmit(form, action) {
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            const submit = form.querySelector('[type="submit"]');
+            if (submit.disabled) return;
+            submit.disabled = true;
+            editing++;
+            try {
+                if (form !== notification && !loaded) throw new Error('Reload the current app settings first.');
+                await action(Object.fromEntries(new FormData(form)));
+            } catch (error) { status(form, error.message, true); }
+            finally { submit.disabled = false; editing--; }
         });
+    }
+    onSubmit(home, async values => {
+        const {lucky_message, marquee_text, marquee_text_si, marquee_text_ta, monthly_price} = values;
+        status(home, 'Saving…');
+        await config.set({
+            lucky_message: lucky_message.trim(), marquee_text: marquee_text.trim(), marquee_text_si: marquee_text_si.trim(),
+            marquee_text_ta: marquee_text_ta.trim(), monthly_price, show_ocr_scan: home.elements.show_ocr_scan.checked,
+            luckyMessage: lucky_message.trim(), marqueeText: marquee_text.trim(), monthlyPrice: Number(monthly_price),
+            updatedAt: stamp(), updatedBy: auth.currentUser.uid
+        }, {merge: true});
+        status(home, 'App settings saved.');
+    });
+    onSubmit(release, async values => {
+        const min = Number(values.min_version_code);
+        const latest = Number(values.latest_version_code);
+        let link = values.app_download_link.trim();
+        const apk = release.elements.apk.files[0];
+        if (!Number.isSafeInteger(min) || !Number.isSafeInteger(latest) || min < 1 || latest < min) {
+            throw new Error('Enter valid version codes. The latest version must be at least the minimum version.');
+        }
+        if (link && !/^https?:\/\//i.test(link)) throw new Error('Use an HTTP(S) download link.');
+        if (apk && (!apk.name.toLowerCase().endsWith('.apk') || await apk.slice(0, 2).text() !== 'PK')) throw new Error('Choose a valid APK package.');
+        if (!(apk || link)) throw new Error('Add an Android download link or APK before saving version requirements.');
+        if (!confirm(`Save Android release settings with required version ${min}?`)) return;
+        if (apk) {
+            const randomId = config.parent.doc().id;
+            const task = storage.ref(`app_releases/KrishanLottery_${latest}_${randomId}.apk`).put(apk, {contentType: 'application/vnd.android.package-archive'});
+            await new Promise((resolve, reject) => task.on('state_changed', snapshot => {
+                status(release, `Uploading ${Math.round(snapshot.bytesTransferred / snapshot.totalBytes * 100)}%…`);
+            }, reject, resolve));
+            link = await task.snapshot.ref.getDownloadURL();
+        }
+        status(release, 'Saving release…');
+        await config.set({
+            min_version_code: min, latest_version_code: latest, latest_version_name: values.latest_version_name.trim(),
+            release_notes: values.release_notes.trim(), app_download_link: link, last_updated: stamp(), minVersion: min
+        }, {merge: true});
+        release.elements.apk.value = '';
+        release.elements.app_download_link.value = link;
+        status(release, 'Android release settings saved.');
+    });
+    onSubmit(notification, async values => {
+        const title = values.title.trim();
+        const message = values.message.trim();
+        if (!title || !message) throw new Error('Enter both the title and message.');
+        if (!confirm('Queue this notification for app users?')) return;
+        status(notification, 'Queuing…');
+        await db.collection('notifications').add({title, message, timestamp: stamp()});
+        notification.reset();
+        status(notification, 'Notification saved to the app queue.');
+    });
+    return load;
+}
+
+function colomboDate(now = new Date()) {
+    return new Date(now.getTime() + 19800000).toISOString().slice(0, 10);
+}
+
+function colomboDrawTimestamp(date, time = '00:00') {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('Select a valid draw date.');
+    return firebase.firestore.Timestamp.fromDate(new Date(`${date}T${time}:00+05:30`));
+}
+
+function lagnaExpiry(date, time = '00:00') {
+    const [year, month, day] = date.split('-').map(Number);
+    const target = new Date(Date.UTC(year, month + 6, Math.min(day, new Date(Date.UTC(year, month + 7, 0)).getUTCDate())));
+    return colomboDrawTimestamp(target.toISOString().slice(0, 10), time);
+}
+
+function stageLotteryResultNotification(writer, date) {
+    const title = '🏆 අලුත් ලොතරැයි ප්‍රතිඵල නිකුත් විය!';
+    const message = `${date} දින ප්‍රතිඵල දැන් ඇප් එකෙන් ලබා ගන්න.`;
+    const timestamp = firebase.firestore.FieldValue.serverTimestamp();
+    writer.set(db.collection('notifications').doc(), {title, message, date, timestamp, status: 'pending'});
+    writer.set(db.collection('in_app_notifications').doc(), {title, message, date, timestamp, type: 'success', isActive: true});
+}
+
+async function processLotteryGuesses(date, {number, lagna}, checkResult) {
+    const summary = {processed: 0, winners: 0, missing: 0};
+    const tasks = [
+        ['daily_guesses', number, guess => /^\d+$/.test(guess || '') && number.endsWith(guess)],
+        ['lagna_guesses', lagna, guess => guess === lagna]
+    ];
+    for (const [collection, outcome, wins] of tasks) {
+        if (!outcome) continue;
+        let query = db.collection(collection).where('guessDate', '==', date).where('processed', '==', false);
+        if (collection === 'lagna_guesses') query = query.where('guessedNumbers', '==', outcome);
+        const {docs} = await query.get();
+        for (let start = 0; start < docs.length; start += 40) {
+            const chunk = docs.slice(start, start + 40);
+            const count = await db.runTransaction(async tx => {
+                await checkResult(tx);
+                const snapshots = await Promise.all(chunk.map(doc => tx.get(doc.ref)));
+                const pending = snapshots.filter(doc => doc.exists && doc.data().processed === false && doc.data().guessDate === date)
+                    .map(doc => ({doc, wins: wins(doc.data().guessedNumbers), uid: doc.data().userId}))
+                    .filter(item => collection !== 'lagna_guesses' || item.wins);
+                const credits = new Map();
+                let winners = 0;
+                let missing = 0;
+                for (const item of pending) {
+                    if (!item.wins) continue;
+                    winners++;
+                    if (typeof item.uid !== 'string' || !item.uid || item.uid.includes('/')) missing++;
+                    else credits.set(item.uid, (credits.get(item.uid) || 0) + 1);
+                }
+                const profiles = await Promise.all([...credits.keys()].map(uid => tx.get(db.collection('users').doc(uid))));
+                pending.forEach(({doc, wins}) => tx.update(doc.ref, {processed: true, isWinner: wins}));
+                for (const profile of profiles) {
+                    const points = credits.get(profile.id);
+                    if (profile.exists) tx.update(profile.ref, {monthlyScore: firebase.firestore.FieldValue.increment(points)});
+                    else missing += points;
+                }
+                return {processed: pending.length, winners, missing};
+            });
+            Object.keys(summary).forEach(key => { summary[key] += count[key]; });
+        }
+    }
+    return summary;
+}
+
+function installPublishing() {
+    const panel = document.getElementById('publishingTab');
+    const signs = 'ARIES TAURUS GEMINI CANCER LEO VIRGO LIBRA SCORPIO SAGITTARIUS CAPRICORN AQUARIUS PISCES'.split(' ');
+    panel.innerHTML = `<header class="admin-heading"><h2>මහජන සම්පත සහ ලග්න ප්‍රතිඵල</h2><p>Publish the winning result and score Android guesses for the draw date.</p></header>
+        <form class="admin-form">
+            <div class="admin-grid">
+                <label>Result<select name="kind"><option value="combined">Mahajana Sampatha + Lagna</option><option value="lagna">Lagna only</option></select></label>
+                <label>Draw date<input type="date" name="date" required></label>
+                <label data-combined>Draw number<input name="draw" inputmode="numeric" pattern="[0-9]+" required></label>
+                <label data-combined>Winning letter<input name="letter" pattern="[A-Za-z]" maxlength="1" required></label>
+                <label data-combined>Winning number (six digits)<input name="number" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>
+                <label data-lagna-only hidden>Draw time (Sri Lanka)<input type="time" name="time" value="18:00" disabled required></label>
+                <label>Winning Lagna<select name="lagna" required><option value="">Select the sign</option>${signs.map(sign => `<option>${sign}</option>`).join('')}</select></label>
+            </div>
+            <div class="admin-actions"><button class="btn btn-primary" type="submit">Publish and score guesses</button></div>
+            <p class="admin-status" role="status" aria-live="polite"></p>
+        </form>`;
+    const form = panel.querySelector('form');
+    const status = form.querySelector('.admin-status');
+    const control = name => form.elements.namedItem(name);
+    control('date').value = colomboDate();
+    control('kind').addEventListener('change', () => {
+        const combined = control('kind').value === 'combined';
+        form.querySelectorAll('[data-combined], [data-lagna-only]').forEach(label => {
+            label.hidden = label.hasAttribute('data-combined') ? !combined : combined;
+            label.querySelector('input').disabled = label.hidden;
+        });
+    });
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const button = form.querySelector('button');
+        if (button.disabled) return;
+        const values = Object.fromEntries(new FormData(form));
+        const {date, draw, number, lagna} = values;
+        const combined = values.kind === 'combined';
+        const time = combined ? '00:00' : values.time;
+        const fullNumber = combined ? values.letter.toUpperCase() + number : '';
+        if (!signs.includes(lagna) || (combined && (!/^\d+$/.test(draw) || !/^[A-Z]\d{6}$/.test(fullNumber)))) return;
+        if (!confirm(`Publish ${date}: ${combined ? `${fullNumber} / ` : ''}${lagna} and score guesses?`)) return;
+        button.disabled = true;
+        status.dataset.error = 'false';
+        status.textContent = 'Publishing result…';
+        let saved = false;
+        try {
+            const timestamp = colomboDrawTimestamp(date, time);
+            const expireAt = lagnaExpiry(date, time);
+            const lagnaRef = db.collection('lagna_results').doc(date);
+            const mahajanaRef = db.collection('mahajana_results').doc(date);
+            await db.runTransaction(async tx => {
+                const priorLagna = (await tx.get(lagnaRef)).data();
+                const priorMahajana = combined ? (await tx.get(mahajanaRef)).data() : null;
+                if ((priorLagna?.winningLagna && priorLagna.winningLagna !== lagna) ||
+                    (priorMahajana?.fullNumber && String(priorMahajana.fullNumber).replace(/\s+/g, '').toUpperCase() !== fullNumber)) {
+                    throw new Error('A different result already exists. Changing the winner requires reconciliation of existing scores.');
+                }
+                if (combined) {
+                    const config = (await tx.get(db.collection('lottery_tickets').doc('MAHAJANA_SAMPATHA'))).data();
+                    if (!config?.prizeStructure?.length) throw new Error('Set the Mahajana prize tiers in Lottery catalogue first.');
+                    tx.set(mahajanaRef, {date: timestamp, fullNumber, id: draw}, {merge: true});
+                    if (!priorMahajana?.fullNumber) stageLotteryResultNotification(tx, date);
+                }
+                const lagnaData = {date: timestamp, id: date, winningLagna: lagna, expireAt};
+                if (!combined) lagnaData.lotteryName = 'LAGNA WASANA';
+                if (!combined || !priorLagna?.winningLagna) tx.set(lagnaRef, lagnaData, {merge: true});
+                if (!combined) tx.set(db.collection('results').doc(date), {id: date, date: timestamp, hasData: true}, {merge: true});
+            });
+            saved = true;
+            status.textContent = 'Result published. Processing guesses…';
+            const count = await processLotteryGuesses(date, {number, lagna}, async tx => {
+                const currentLagna = (await tx.get(lagnaRef)).data();
+                const currentMahajana = combined ? (await tx.get(mahajanaRef)).data() : null;
+                if (currentLagna?.winningLagna !== lagna || (combined && currentMahajana?.fullNumber !== fullNumber)) throw new Error('The result changed while scoring.');
+            });
+            status.textContent = `Saved. ${count.processed} guesses processed, ${count.winners} winners.${count.missing ? ` ${count.missing} winners had no user profile to credit.` : ''}`;
+        } catch (error) {
+            status.dataset.error = 'true';
+            status.textContent = saved ? `Result saved. Submit the same result to resume scoring. ${error.message}` : `Publishing failed: ${error.message}`;
+        } finally { button.disabled = false; }
+    });
+}
+
+function installUserTools() {
+    const dialog = document.getElementById('userProfileDialog');
+    const form = dialog.querySelector('form');
+    const status = form.querySelector('.admin-status');
+    const users = db.collection('users');
+    const userMessage = document.getElementById('userActionStatus');
+    let profileRef;
+    const setControls = busy => form.querySelectorAll('button').forEach(button => { button.disabled = busy; });
+    window.openAdminUser = async id => {
+        if (dialog.open) return;
+        profileRef = users.doc(id);
+        form.reset();
+        setControls(true);
+        status.textContent = 'Loading profile…';
+        dialog.showModal();
+        try {
+            const snapshot = await profileRef.get();
+            if (!snapshot.exists) throw new Error('This user profile was removed.');
+            const p = snapshot.data();
+            for (const name of ['fullName','phone','email','registrationNo','shopName','city','deviceId','deviceId2']) {
+                form.elements.namedItem(name).value = p[name] || '';
+            }
+            form.elements.userType.value = ['admin','agent','customer'].includes(p.userType) ? p.userType : 'customer';
+            form.elements.userType.disabled = p.userType === 'admin';
+            status.textContent = '';
+            setControls(false);
+            form.querySelector('[data-delete-user]').disabled = p.userType === 'admin' || auth.currentUser.uid === id;
+        } catch (error) {
+            status.textContent = error.message;
+            form.querySelector('[data-close-user]').disabled = false;
+        }
+    };
+    async function action(work, success) {
+        setControls(true);
+        status.textContent = 'Saving…';
+        const ref = profileRef;
+        try {
+            await work(ref);
+            dialog.close();
+            userMessage.textContent = success;
+            await loadAllData();
+        } catch (error) {
+            status.textContent = error.message;
+            if (dialog.open) form.querySelector('[data-close-user]').disabled = false;
+            else userMessage.textContent = `${success} ${error.message}`;
+            if (dialog.open) {
+                const fresh = await ref.get().catch(() => null);
+                if (fresh?.exists && profileRef === ref) {
+                    setControls(false);
+                    form.querySelector('[data-delete-user]').disabled = fresh.data()?.userType === 'admin' || auth.currentUser.uid === ref.id;
+                }
+            }
+        }
+    }
+    form.querySelector('[data-close-user]').addEventListener('click', () => dialog.close());
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        const values = Object.fromEntries(new FormData(form));
+        const fullName = values.fullName.trim();
+        if (!fullName) { status.textContent = 'Enter the user’s name.'; return; }
+        action(ref => db.runTransaction(async tx => {
+            const profile = (await tx.get(ref)).data();
+            if (!profile) throw new Error('This profile was removed.');
+            const agent = db.collection('agents').doc(ref.id);
+            const previous = profile.userType || 'customer';
+            const userType = previous === 'admin' ? previous : values.userType;
+            if (!['admin','agent','customer'].includes(userType) || (userType === 'admin' && previous !== 'admin')) throw new Error('Invalid role.');
+            const updates = {fullName, phone: values.phone.trim(), shopName: values.shopName.trim(), city: values.city.trim(), userType};
+            if (userType === 'agent') {
+                if (!updates.shopName || !updates.city) throw new Error('Enter both shop name and city for an agent.');
+                tx.set(agent, {id: ref.id, name: fullName, city: updates.city, phoneNumber: updates.phone}, {merge: true});
+            } else if (previous === 'agent') tx.delete(agent);
+            tx.update(ref, updates);
+        }), 'User profile saved.');
+    });
+    form.querySelector('[data-reset-devices]').addEventListener('click', () => {
+        if (confirm('Reset both device slots for this user?')) action(ref => ref.update({deviceId: '', deviceId2: ''}), 'Device slots reset.');
+    });
+    form.querySelector('[data-delete-user]').addEventListener('click', () => {
+        if (!confirm('Delete this Firestore profile and its linked agent listing? The authentication account is retained.')) return;
+        action(ref => db.runTransaction(async tx => {
+            const profile = (await tx.get(ref)).data();
+            if (!profile || profile.userType === 'admin' || ref.id === auth.currentUser.uid) throw new Error('This profile cannot be deleted here.');
+            tx.delete(ref);
+            if (profile.userType === 'agent') tx.delete(db.collection('agents').doc(ref.id));
+        }), 'User profile deleted.');
+    });
+    document.getElementById('userFilter').addEventListener('change', window.filterUsers);
+    document.getElementById('copyActiveAgentNumbers').addEventListener('click', async () => {
+        const unique = [...new Set(allUsers.filter(user => user.userType === 'agent' && user.status === 'approved')
+            .map(user => formatSriLankanPhone(user.phone)).filter(phone => /^947\d{8}$/.test(phone)))];
+        if (!unique.length) { userMessage.textContent = 'No active Sri Lankan agent numbers found.'; return; }
+        try { await navigator.clipboard.writeText(unique.join(',')); userMessage.textContent = `Copied ${unique.length} active agent numbers.`; }
+        catch { exportAdminCsv('active_agents.csv', ['WhatsApp'], unique.map(phone => [phone])); userMessage.textContent = 'Clipboard unavailable. Downloaded active agent numbers.'; }
+    });
+}
+
+async function approveUserProfile(id) {
+    const ref = db.collection('users').doc(id);
+    await db.runTransaction(async tx => {
+        const profile = (await tx.get(ref)).data();
+        if (!profile) throw new Error('User profile could not be found.');
+        if (effectiveUserStatus(profile) === 'approved' && getExpiryDateSafe(profile)) return;
+        const updates = {status: 'approved', expiryDate: firebase.firestore.Timestamp.fromDate(subscriptionExpiry(profile, 1))};
+        await prepareRegistration(tx, profile, updates);
+        tx.update(ref, updates);
+    });
+}
+
+function installAdminNavigation() {
+    const navigation = document.getElementById('sectionSelect');
+    const tabs = [...document.querySelectorAll('#mainTabs .main-tab')];
+    navigation.addEventListener('change', () => switchTab(navigation.value));
+    window.showAdminUsers = filter => {
+        document.getElementById('userFilter').value = filter;
+        window.filterUsers();
+        switchTab('users');
+    };
+    document.getElementById('dashboardTab').addEventListener('keydown', event => {
+        if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('[data-overview-card]')) {
+            event.preventDefault();
+            event.target.click();
+        }
+    });
+    tabs.forEach(button => button.addEventListener('click', () => switchTab(button.dataset.tab)));
+    document.getElementById('refreshOverview').addEventListener('click', async event => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        try { await loadAllData(); }
+        finally { button.disabled = false; }
+    });
+}
+
+function switchTab(tab) {
+    const target = document.getElementById(`${tab}Tab`);
+    if (!target || !Object.hasOwn(adminTitles, tab)) return;
+    document.querySelectorAll('.tab-content').forEach(panel => panel.classList.toggle('active', panel === target));
+    document.querySelectorAll('#mainTabs .main-tab').forEach(button => {
+        const active = button.dataset.tab === tab;
+        button.classList.toggle('active', active);
+        if (active) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+    });
+    document.getElementById('pageTitle').textContent = adminTitles[tab];
+    document.getElementById('sectionSelect').value = tab;
+    window.scrollTo(0, 0);
+    const action = adminLoaders[tab];
+    if (action) Promise.resolve().then(() => action()).catch(error => {
+        console.error(error);
+        const message = target.querySelector('.admin-status') || document.getElementById('dashboardStatus');
+        message.textContent = `Unable to refresh ${adminTitles[tab]}: ${error.message}`;
+    });
+}
+
+function installAdminLogin() {
+    const login = document.getElementById('loginSection');
+    const dashboard = document.getElementById('dashboardContent');
+    const password = document.getElementById('adminPassword');
+    const message = document.getElementById('loginMsg');
+    const button = login.querySelector('button');
+    let attempt = 0;
+    login.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (button.disabled) return;
+        button.disabled = true;
+        message.textContent = 'Signing in…';
+        try {
+            await auth.signInWithEmailAndPassword(document.getElementById('adminEmail').value.trim(), password.value);
+            password.value = '';
+        } catch (error) {
+            message.textContent = ['auth/network-request-failed', 'auth/too-many-requests'].includes(error.code) ?
+                error.message : 'Sign-in failed. Check the email and password.';
+            button.disabled = false;
+        }
+    });
+    window.logout = async () => {
+        try { await auth.signOut(); location.reload(); }
+        catch (error) { alert(`Sign-out failed: ${error.message}`); }
+    };
+    auth.onAuthStateChanged(async user => {
+        const current = ++attempt;
+        dashboard.style.display = 'none';
+        document.body.classList.remove('admin-signed-in');
+        if (!user) {
+            login.hidden = false;
+            button.disabled = false;
+            document.getElementById('pageTitle').textContent = 'Admin sign-in';
+            return;
+        }
+        login.hidden = true;
+        try {
+            const {claims} = await user.getIdTokenResult();
+            const role = claims.admin === true ? 'admin' : (await db.collection('users').doc(user.uid).get()).data()?.userType;
+            if (current !== attempt) return;
+            if (role !== 'admin') throw new Error('This account does not have admin access.');
+            dashboard.style.display = 'grid';
+            document.body.classList.add('admin-signed-in');
+            switchTab('dashboard');
+            await loadAllData();
+        } catch (error) {
+            if (current !== attempt) return;
+            message.textContent = error.message || 'Admin access could not be verified.';
+            try { await auth.signOut(); }
+            catch { login.hidden = false; button.disabled = false; }
+        }
+    });
+}
+
+        const adminTitles = {"dashboard":"Overview","payments":"Payments","users":"Users","active":"Active users","agents":"Agents","luckyAgents":"Lucky agents","assistants":"Assistants & trust","resultsUpload":"Result files","qrResults":"Draw results","winningNumbers":"Winning number lookup","publishing":"Mahajana & Lagna","jackpots":"Jackpots","lotteries":"Lottery catalogue","parser":"QR parser rules","prizePdfs":"Prize PDFs","resultLogs":"Result access logs","announcements":"Announcements","specialImage":"Special image","majorWins":"Major wins","addWinner":"Add winner / Jackpot","videos":"Videos","feedback":"Feedback","settings":"App settings"};
+        const drawEditor = installDrawEditor();
+        const adminLoaders = {
+            ...installAdminModules(),
+            qrResults: drawEditor.load,
+            winningNumbers: loadManualSearchLotteryList,
+            resultsUpload: () => { setDefaultResultUploadDate(); return loadResultsManager(); },
+            jackpots: () => Promise.all([loadJackpots(), loadMahajanaData()]),
+            announcements: loadAnnouncement,
+            specialImage: loadAnnouncement,
+            majorWins: () => { setDefaultMajorWinDate(); toggleCustomAmount(); return loadMajorWins(); },
+            addWinner: () => { setDefaultSuperWinnerDate(); return Promise.all([loadAgentsForWinners(), loadWinners()]); },
+            assistants: loadAllAssistants,
+            feedback: loadFeedback,
+            settings: installSettings()
+        };
+        installPublishing();
+        installUserTools();
+        installAdminNavigation();
+        installAdminLogin();
     </script>
 </body>
 </html>
