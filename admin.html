@@ -3748,7 +3748,9 @@ function installDrawEditor() {
             tx.set(db.collection('results').doc(date), {id: date, date: timestamp, hasData: true}, {merge: true});
             if (notify) stageLotteryResultNotification(tx, date);
         });
-        for (const id of ['qrLotterySelect', 'qrDrawNo', ...resultFields]) field(id).value = '';
+        for (const id of ['qrLotterySelect', 'qrDrawNo', ...resultFields]) {
+            if (id !== 'qrDrawDate') field(id).value = '';
+        }
         field('qrNotifyUsers').checked = false;
         setLoaded(null);
         updateLines();
