@@ -3737,7 +3737,7 @@ function installDrawEditor() {
             validateSnapshot(ctx, docs);
             const lagnaRef = ticket.hasLagna && lagna ? db.collection('lagna_results').doc(date) : null;
             const savedLagna = lagnaRef ? (await tx.get(lagnaRef)).data()?.winningLagna : null;
-            if (savedLagna && savedLagna !== lagna) throw new Error('Another Lagna result exists for this date. Verify the official result before continuing.');
+            // Preserve the shared daily Lagna result while saving this lottery's draw.
             tx.set(parent, {id, name}, {merge: true});
             refs.forEach((ref, index) => {
                 if (index < 2 || docs[index].exists) tx.set(ref, data, {merge: true});
@@ -3748,8 +3748,10 @@ function installDrawEditor() {
             tx.set(db.collection('results').doc(date), {id: date, date: timestamp, hasData: true}, {merge: true});
             if (notify) stageLotteryResultNotification(tx, date);
         });
+        for (const id of ['qrLotterySelect', 'qrDrawNo', ...resultFields]) field(id).value = '';
         field('qrNotifyUsers').checked = false;
         setLoaded(null);
+        updateLines();
         status('Draw saved. Search again to review or edit the saved draw.');
     });
     window.deleteQRDrawFromWeb = () => run(async () => {
