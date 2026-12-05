@@ -3591,11 +3591,11 @@ function installDrawEditor() {
         'ශනිදා':'SHANIDA','සුපර් බෝල්':'SUPER_BALL','සුපිරි ධන සම්පත':'SUPIRI_DHANA_SAMPATHA','සුපිරි ධන':'SUPIRI_DHANA_SAMPATHA',
         'ධන සම්පත':'SUPIRI_DHANA_SAMPATHA','කප්රුක':'KAPRUKA','අද සම්පත':'ADA_SAMPATHA','ජය සම්පත':'JAYA_SAMPATHA',
         'ජාතික සම්පත':'JATHIKA_SAMPATHA','ගොවිසෙත':'GOVI_SETHA','ධන නිධානය':'DHANA_NIDHANAYA','හඳහන':'HANDAHA',
-        'මෙගා පවර්':'MEGA_POWER','NLB ජය':'NLB_JAYA','ලග්න වාසි':'LAGNA_WASI','ලග්න වාසී':'LAGNA_WASI','සසිරි':'SASIRI','සුබ දවස':'SUBA_DAWASA'
+        'මෙගා පවර්':'MEGA_POWER','NLB ජය':'NLB_JAYA','ආයුබෝ':'AYUBO','ලග්න වාසි':'LAGNA_WASI','ලග්න වාසී':'LAGNA_WASI','සසිරි':'SASIRI','සුබ දවස':'SUBA_DAWASA'
     };
     const identifier = (data, id) => legacyIds[data.nameSinhala?.trim()] || legacyIds[data.name?.trim()] ||
         (/^[A-Z0-9_]+$/.test(id) ? id : data.name?.trim().toUpperCase().replaceAll(' ', '_')) || id;
-    const digitLotteries = new Set(['MAHAJANA_SAMPATHA', 'SUPIRI_DHANA_SAMPATHA', 'NLB_JAYA']);
+    const digitLotteries = new Set(['MAHAJANA_SAMPATHA', 'SUPIRI_DHANA_SAMPATHA', 'NLB_JAYA', 'AYUBO']);
     const linesLotteries = new Set(['ADA_SAMPATHA','JAYA_SAMPATHA','JATHIKA_SAMPATHA']);
     const field = id => document.getElementById(id);
     const value = id => field(id).value.trim();
@@ -3728,8 +3728,9 @@ function installDrawEditor() {
             winningNumbers: numbers, winningLetter: value('qrLetter').toUpperCase(), winningLagna1: lagna, winningLagna2: value('qrLagna2'),
             specialNumbers: ['qrSpecial1','qrSpecial2','qrSpecial3'].map(value).filter(Boolean),
             topLine: value('qrTopLine').toUpperCase(), midLine: value('qrMidLine').toUpperCase(), bottomLine: value('qrBottomLine').toUpperCase(),
-            type: ticket.type || 'DLB', prizeStructure, matchFromStart: ticket.matchingLogic === 'IN_ORDER',
-            matchAnyOrder: (ticket.matchingLogic || 'ANY_ORDER') === 'ANY_ORDER'
+            type: id === 'AYUBO' ? 'NLB' : (ticket.type || 'DLB'), prizeStructure,
+            matchFromStart: id === 'AYUBO' || ticket.matchingLogic === 'IN_ORDER',
+            matchAnyOrder: id !== 'AYUBO' && (ticket.matchingLogic || 'ANY_ORDER') === 'ANY_ORDER'
         };
         const notify = field('qrNotifyUsers').checked;
         await db.runTransaction(async tx => {
