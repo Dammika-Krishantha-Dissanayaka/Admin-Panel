@@ -3591,7 +3591,7 @@ function installDrawEditor() {
         'ශනිදා':'SHANIDA','සුපර් බෝල්':'SUPER_BALL','සුපිරි ධන සම්පත':'SUPIRI_DHANA_SAMPATHA','සුපිරි ධන':'SUPIRI_DHANA_SAMPATHA',
         'ධන සම්පත':'SUPIRI_DHANA_SAMPATHA','කප්රුක':'KAPRUKA','අද සම්පත':'ADA_SAMPATHA','ජය සම්පත':'JAYA_SAMPATHA',
         'ජාතික සම්පත':'JATHIKA_SAMPATHA','ගොවිසෙත':'GOVI_SETHA','ධන නිධානය':'DHANA_NIDHANAYA','හඳහන':'HANDAHA',
-        'මෙගා පවර්':'MEGA_POWER','NLB ජය':'NLB_JAYA','ආයුබෝ':'AYUBO','ලග්න වාසි':'LAGNA_WASI','ලග්න වාසී':'LAGNA_WASI','සසිරි':'SASIRI','සුබ දවස':'SUBA_DAWASA'
+        'මෙගා පවර්':'MEGA_POWER','NLB ජය':'NLB_JAYA','ආයුබෝ':'AYUBO','ලග්න වාසි':'LAGNA_WASI','ලග්න වාසී':'LAGNA_WASI','සසිරි':'SASIRI','සුබ දවස':'SUBA_DAWASA','සුබ දවසක්':'SUBA_DAWASA','සුභ දවසක්':'SUBA_DAWASA'
     };
     const identifier = (data, id) => legacyIds[data.nameSinhala?.trim()] || legacyIds[data.name?.trim()] ||
         (/^[A-Z0-9_]+$/.test(id) ? id : data.name?.trim().toUpperCase().replaceAll(' ', '_')) || id;
@@ -3691,7 +3691,10 @@ function installDrawEditor() {
         const values = {
             qrDrawDate: data.draw_date || (date ? colomboDate(date) : ''), qrLetter: data.winningLetter,
             qrNumbers: Array.isArray(data.winningNumbers) ? data.winningNumbers.join(' ') : data.winningNumbers,
-            qrLagna1: data.winningLagna1, qrLagna2: data.winningLagna2, qrSpecial1: specials[0], qrSpecial2: specials[1], qrSpecial3: specials[2],
+            qrLagna1: data.winningLagna1, qrLagna2: data.winningLagna2,
+            qrSpecial1: ctx.id === 'SUBA_DAWASA' ? data.special1 ?? data.winningSpecial1 ?? specials.find(x => /^\d{4}$/.test(x)) : specials[0],
+            qrSpecial2: ctx.id === 'SUBA_DAWASA' ? data.special2 ?? data.winningSpecial2 ?? specials.find(x => /^\d{3}$/.test(x)) : specials[1],
+            qrSpecial3: ctx.id === 'SUBA_DAWASA' ? '' : specials[2],
             qrPrizeJson: data.prizeStructure == null ? '' : JSON.stringify(data.prizeStructure, null, 2),
             qrTopLine: data.topLine, qrMidLine: data.midLine, qrBottomLine: data.bottomLine
         };
@@ -3727,11 +3730,16 @@ function installDrawEditor() {
             lotteryName: name, drawNo: draw, draw_number: draw, draw_date: date, drawDate: timestamp,
             winningNumbers: numbers, winningLetter: value('qrLetter').toUpperCase(), winningLagna1: lagna, winningLagna2: value('qrLagna2'),
             specialNumbers: ['qrSpecial1','qrSpecial2','qrSpecial3'].map(value).filter(Boolean),
+            ...(id === 'SUBA_DAWASA' ? {special1: value('qrSpecial1'), special2: value('qrSpecial2')} : {}),
             topLine: value('qrTopLine').toUpperCase(), midLine: value('qrMidLine').toUpperCase(), bottomLine: value('qrBottomLine').toUpperCase(),
             type: id === 'AYUBO' ? 'NLB' : (ticket.type || 'DLB'), prizeStructure,
             matchFromStart: id === 'AYUBO' || ticket.matchingLogic === 'IN_ORDER',
             matchAnyOrder: id !== 'AYUBO' && (ticket.matchingLogic || 'ANY_ORDER') === 'ANY_ORDER'
         };
+        if (id === 'SUBA_DAWASA' &&
+            ((data.special1 && !/^\d{4}$/.test(data.special1)) || (data.special2 && !/^\d{3}$/.test(data.special2)) || value('qrSpecial3'))) {
+            throw new Error('Suba Dawasak: use 4 digits in Special Number 1 and 3 in Special Number 2. Leave unused fields blank.');
+        }
         const notify = field('qrNotifyUsers').checked;
         await db.runTransaction(async tx => {
             const docs = await read(ctx, tx);
@@ -4117,7 +4125,7 @@ function installAdminModules() {
     });
 
     const prizeDoc = db.collection('app_config').doc('prize_pdf_links');
-    const pdfIds = 'MAHAJANA_SAMPATHA GOVI_SETHA MEGA_POWER DHANA_NIDHANAYA WASI KAPRUKA SHANIDA SUPER_BALL LAGNA_WASANA HANDAHA SUBA_DAWASA ADA_KOTIPATHI JAYAVI JAYODA SASIRI SUPIRI_DHANA_SAMPATHA LAGNA_WASI AYUBO SPECIAL_LOTTERY_1 SPECIAL_LOTTERY_2'.split(' ');
+    const pdfIds = 'ALL_LOTTERIES MAHAJANA_SAMPATHA GOVI_SETHA MEGA_POWER DHANA_NIDHANAYA WASI KAPRUKA SHANIDA SUPER_BALL LAGNA_WASANA HANDAHA SUBA_DAWASA ADA_KOTIPATHI JAYAVI JAYODA SASIRI SUPIRI_DHANA_SAMPATHA LAGNA_WASI AYUBO SPECIAL_LOTTERY_1 SPECIAL_LOTTERY_2'.split(' ');
     const uploadAsset = async (file, path, contentType, report) => {
         const task = storage.ref(path).put(file, {contentType});
         await new Promise((resolve, reject) => task.on('state_changed', state => {
@@ -4128,7 +4136,7 @@ function installAdminModules() {
     const refreshPrizePdfs = installEditor('prizePdfs', {
         description: 'Upload a prize PDF or set its public web link for a lottery.',
         label: r => r.id,
-        columns: [['Lottery ID', r => r.id], ['PDF', r => r.url ? 'Available' : 'No link']],
+        columns: [['Lottery ID', r => r.id === 'ALL_LOTTERIES' ? 'සියල්ලම එකට (ALL_LOTTERIES)' : r.id], ['PDF', r => r.url ? 'Available' : 'No link']],
         fields: [textField('url', 'HTTP(S) PDF link', {type: 'url', wide: true}), textField('file', 'Upload PDF', {type: 'file', accept: 'application/pdf,.pdf', wide: true})],
         extra: record => safeLink(record.url) ? `<a class="btn" href="${escapeHtml(safeLink(record.url))}" target="_blank" rel="noopener noreferrer">Open PDF</a>` : '',
         load: async () => {
