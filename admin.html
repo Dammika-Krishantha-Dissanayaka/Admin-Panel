@@ -1419,6 +1419,7 @@
 <div class="search-bar admin-layout">
     <label class="admin-label">Status or role<select id="userFilter"><option value="">All users</option><option value="approved">Approved</option><option value="pending">Pending</option><option value="expired">Expired</option><option value="blocked">Blocked</option><option value="agent">Agents</option><option value="customer">Customers</option></select></label>
     <button type="button" class="btn" id="copyActiveAgentNumbers">Copy active agent WhatsApp numbers</button>
+    <button type="button" class="btn btn-primary" id="assignMissingRegistrationNumbers">Assign missing registration numbers</button>
 </div>
 <p id="userActionStatus" class="admin-status" role="status"></p>
 <dialog id="userProfileDialog" class="admin-layout admin-dialog">
@@ -1962,6 +1963,7 @@
 
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-functions-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
 
@@ -2063,16 +2065,13 @@ function subscriptionExpiry(profile, months) {
     return new Date(Date.UTC(year, month, Math.min(local.getUTCDate(), new Date(Date.UTC(year, month + 1, 0)).getUTCDate()), 23, 59, 59) - offset);
 }
 
-async function prepareRegistration(tx, profile, updates) {
-    if (String(profile.registrationNo || '').trim() && String(profile.registrationNo).trim().toLowerCase() !== 'pending') return;
-    const agent = profile.userType === 'agent';
-    const field = agent ? 'agentCount' : 'customerCount';
-    const ref = db.collection('counters').doc('users');
-    const counter = (await tx.get(ref)).data()?.[field] ?? 0;
-    if (!Number.isSafeInteger(counter) || counter < 0 || counter >= Number.MAX_SAFE_INTEGER) throw new Error('The registration counter is invalid.');
-    const next = counter + 1;
-    updates.registrationNo = `${agent ? 'KLSA' : 'KLSC'}${String(next).padStart(4, '0')}`;
-    tx.set(ref, {[field]: next}, {merge: true});
+async function ensureRegistration(ref) {
+    const profile = (await ref.get()).data();
+    if (!profile) throw new Error('User profile could not be found.');
+    const number = String(profile.registrationNo || '').trim();
+    if (number && number.toLowerCase() !== 'pending') return number;
+    const result = await firebase.functions().httpsCallable('ensureLotteryRegistrationNumber')({uid: ref.id});
+    return result.data.registrationNo;
 }
 
 function exportAdminCsv(filename, headers, rows) {
@@ -2148,6 +2147,7 @@ function installPaymentControls() {
         const requestRef = payments.doc(original.id);
         const userRef = months ? await findUser(original) : null;
         if (months && !userRef) throw new Error('No matching user account. Check the account or select Payment only.');
+        if (userRef) await ensureRegistration(userRef);
         return db.runTransaction(async tx => {
             const request = await tx.get(requestRef);
             const current = request.data();
@@ -2162,7 +2162,6 @@ function installPaymentControls() {
             if (!user.exists || (user.id !== current.userId && profile.phone !== phone(current))) throw new Error('The account changed. Refresh to review.');
             const expiry = subscriptionExpiry(profile, months);
             const updates = {status: 'approved', expiryDate: firebase.firestore.Timestamp.fromDate(expiry)};
-            await prepareRegistration(tx, profile, updates);
             tx.update(userRef, updates);
             tx.update(requestRef, {status: state});
             return expiry;
@@ -4573,6 +4572,28 @@ function installUserTools() {
         }), 'User profile deleted.');
     });
     document.getElementById('userFilter').addEventListener('change', window.filterUsers);
+    document.getElementById('assignMissingRegistrationNumbers').addEventListener('click', async event => {
+        const button = event.currentTarget;
+        if (!confirm('Assign numbers to existing customer and agent profiles with no number?')) return;
+        button.disabled = true;
+        let cursor = null;
+        let assigned = 0;
+        try {
+            const backfill = firebase.functions().httpsCallable('backfillLotteryRegistrationNumbers');
+            do {
+                userMessage.textContent = `Assigning registration numbers… ${assigned} assigned.`;
+                const {data} = await backfill({cursor});
+                cursor = data.cursor;
+                assigned += data.assigned;
+            } while (cursor);
+            await loadUsers();
+            userMessage.textContent = `${assigned} registration numbers assigned.`;
+        } catch (error) {
+            userMessage.textContent = `Backfill stopped after ${assigned} confirmed assignments. ${error.message}`;
+        } finally {
+            button.disabled = false;
+        }
+    });
     document.getElementById('copyActiveAgentNumbers').addEventListener('click', async () => {
         const unique = [...new Set(allUsers.filter(user => user.userType === 'agent' && user.status === 'approved')
             .map(user => formatSriLankanPhone(user.phone)).filter(phone => /^947\d{8}$/.test(phone)))];
@@ -4584,12 +4605,12 @@ function installUserTools() {
 
 async function approveUserProfile(id) {
     const ref = db.collection('users').doc(id);
+    await ensureRegistration(ref);
     await db.runTransaction(async tx => {
         const profile = (await tx.get(ref)).data();
         if (!profile) throw new Error('User profile could not be found.');
         if (effectiveUserStatus(profile) === 'approved' && getExpiryDateSafe(profile)) return;
         const updates = {status: 'approved', expiryDate: firebase.firestore.Timestamp.fromDate(subscriptionExpiry(profile, 1))};
-        await prepareRegistration(tx, profile, updates);
         tx.update(ref, updates);
     });
 }
