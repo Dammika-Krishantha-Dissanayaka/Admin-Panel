@@ -1554,6 +1554,22 @@
                             <button class="btn-primary" onclick="clearManagerFilters()"><i class="fas fa-times"></i> Clear</button>
                         </div>
 
+                        <details id="storageCleanup" style="margin:16px 0">
+                            <summary style="cursor:pointer">පැරණි Storage ගොනු දිනය අනුව මකන්න</summary>
+                            <p class="admin-status">එක් දිනයකට ආරම්භක දිනය පමණක් දෙන්න. දින පරාසයකට අවසන් දිනයත් ඇතුළත් කරන්න. තෝරන දිනවල A4, 2in1, DLB, NLB සහ රූප ගොනුත් ඒවායේ සබැඳිත් ඉවත් වේ.</p>
+                            <div class="upload-date-row">
+                                <div class="input-field"><label for="storageStart">ආරම්භක දිනය</label><input type="date" id="storageStart"></div>
+                                <div class="input-field"><label for="storageEnd">අවසන් දිනය (විකල්ප)</label><input type="date" id="storageEnd"></div>
+                            </div>
+                            <button type="button" class="btn btn-primary" id="storageFind">ගොනු පරීක්ෂා කරන්න</button>
+                            <p id="storageMessage" class="admin-status" role="status"></p>
+                            <div id="storageReview" hidden>
+                                <label><input type="checkbox" id="storageAll"> සියලුම දින තෝරන්න</label>
+                                <div id="storageDays" style="max-height:320px;overflow:auto;margin:12px 0"></div>
+                                <button type="button" class="btn btn-danger" id="storageRemove" disabled>තෝරාගත් ගොනු මකන්න</button>
+                            </div>
+                        </details>
+
                         <div id="resultsManagerList" class="manager-result-list">
                             <div class="manager-loading"><i class="fas fa-spinner fa-spin"></i> Results load කිරීමට Refresh කරන්න.</div>
                         </div>
@@ -1668,7 +1684,7 @@
                     </div>
                     <div class="chart-card" id="qrCleanup" style="margin-top:20px">
                         <h3>පැරණි QR ප්‍රතිඵල මකා දැමීම</h3>
-                        <p class="admin-status">දින දෙකම ඇතුළත් වේ. දින වකවානුව නොදන්නේ නම් ලොතරැයිය සහ වාර අංකය පමණක් දෙන්න. මැකෙන්නේ lottery_results හි තෝරන ලද QR ප්‍රතිඵල පමණි. draw_results පිටපත් ඉතිරි වේ.</p>
+                        <p class="admin-status">දින දෙකම ඇතුළත් වේ. නැතිනම් ලොතරැයිය සහ වාර අංකය පමණක් දෙන්න. තෝරන වාරයට පෙන්වන lottery_results සහ draw_results පිටපත් සියල්ල මැකේ.</p>
                         <div class="upload-date-row">
                             <div class="input-field"><label for="cleanupLottery">ලොතරැයිය</label>
                                 <select id="cleanupLottery"><option value="">සියලුම ලොතරැයි</option></select>
@@ -2676,6 +2692,165 @@ async function initCharts() {
             accept: 'application/pdf,.pdf' }
         ];
 
+        function installStorageCleanup() {
+            const panel = document.getElementById('storageCleanup');
+            const start = document.getElementById('storageStart');
+            const end = document.getElementById('storageEnd');
+            const message = document.getElementById('storageMessage');
+            const review = document.getElementById('storageReview');
+            const list = document.getElementById('storageDays');
+            const all = document.getElementById('storageAll');
+            const remove = document.getElementById('storageRemove');
+            const size = bytes => (bytes / 1048576).toFixed(2) + ' MB';
+            let days = [];
+            let busy = false;
+
+            function reset() {
+                days = [];
+                list.replaceChildren();
+                review.hidden = true;
+                message.textContent = '';
+                message.dataset.error = 'false';
+            }
+            function selection() {
+                const chosen = days.filter(day => day.box.checked);
+                all.checked = chosen.length > 0 && chosen.length === days.length;
+                all.indeterminate = chosen.length > 0 && chosen.length < days.length;
+                remove.disabled = busy || !chosen.length;
+                const files = chosen.flatMap(day => day.files);
+                const bytes = files.reduce((total, file) => total + (file.meta?.size || 0), 0);
+                remove.textContent = 'මකන්න · දින ' + chosen.length + ' · ගොනු ' +
+                    files.filter(file => file.meta).length + ' · ' + size(bytes);
+                return chosen;
+            }
+            start.oninput = end.oninput = reset;
+            list.onchange = selection;
+            all.onchange = () => {
+                days.forEach(day => { day.box.checked = all.checked; });
+                selection();
+            };
+            async function run(action) {
+                if (busy || !auth.currentUser) return;
+                busy = true;
+                const controls = panel.querySelectorAll('input,button');
+                controls.forEach(control => { control.disabled = true; });
+                try {
+                    await action();
+                } catch (error) {
+                    message.dataset.error = 'true';
+                    message.textContent = error.message;
+                } finally {
+                    busy = false;
+                    controls.forEach(control => { control.disabled = false; });
+                    selection();
+                }
+            }
+            async function metadata(ref) {
+                try { return await ref.getMetadata(); }
+                catch (error) {
+                    if (error.code === 'storage/object-not-found') return null;
+                    throw error;
+                }
+            }
+            function matchesPath(url, ref) {
+                if (!url) return false;
+                try {
+                    const target = storage.refFromURL(url);
+                    return target.bucket === ref.bucket && target.fullPath === ref.fullPath;
+                } catch { return false; }
+            }
+            async function inspect(date) {
+                const record = db.collection('results').doc(date);
+                const data = (await record.get({source: 'server'})).data() || {};
+                const files = await Promise.all(managerFileMap.map(async file => {
+                    const ref = storage.ref('results/' + date + '/' + file.fileName);
+                    const meta = await metadata(ref);
+                    const url = matchesPath(data[file.field], ref) ? data[file.field] : null;
+                    return {ref, meta, url, field: file.field};
+                }));
+                return {date, record, files: files.filter(file => file.meta || file.url)};
+            }
+            async function search() {
+                reset();
+                const from = start.value;
+                const to = end.value || from;
+                if (!from || from > to || !start.validity.valid || !end.validity.valid) {
+                    throw new Error('නිවැරදි දිනයක් හෝ දින පරාසයක් තෝරන්න.');
+                }
+                const found = [];
+                for (let time = Date.parse(from); time <= Date.parse(to); time += 86400000) {
+                    const date = new Date(time).toISOString().slice(0, 10);
+                    message.textContent = 'පරීක්ෂා කරමින්… ' + date;
+                    const day = await inspect(date);
+                    if (day.files.length) found.push(day);
+                }
+                days = found;
+                for (const day of days) {
+                    const label = document.createElement('label');
+                    label.style.cssText = 'display:block;padding:10px 0;cursor:pointer;overflow-wrap:anywhere';
+                    day.box = document.createElement('input');
+                    day.box.type = 'checkbox';
+                    const names = day.files.map(file => file.ref.name + (file.meta ? '' : ' (සබැඳිය පමණි)'));
+                    const bytes = day.files.reduce((sum, file) => sum + (file.meta?.size || 0), 0);
+                    label.append(day.box, ' ' + day.date + ' · ' + size(bytes) + ' · ' + names.join(', '));
+                    list.append(label);
+                }
+                review.hidden = !days.length;
+                message.textContent = days.length ? 'හමු වූ දින ගණන ' + days.length : 'ගොනු හමු නොවීය.';
+            }
+            async function removeDay(day, totals) {
+                const cleared = [];
+                for (const file of day.files) {
+                    try {
+                        const current = await metadata(file.ref);
+                        if (current) {
+                            if (!file.meta || current.generation !== file.meta.generation) {
+                                totals.changed++;
+                                continue;
+                            }
+                            await file.ref.delete();
+                            totals.deleted++;
+                        }
+                        if (file.url) cleared.push(file);
+                    } catch (error) {
+                        totals.errors.push(day.date + '/' + file.ref.name + ' ' + error.message);
+                    }
+                }
+                if (!cleared.length) return;
+                try {
+                    await db.runTransaction(async tx => {
+                        const data = (await tx.get(day.record)).data() || {};
+                        const patch = {};
+                        for (const file of cleared) {
+                            if (data[file.field] === file.url) patch[file.field] = firebase.firestore.FieldValue.delete();
+                        }
+                        if (Object.keys(patch).length) tx.update(day.record, patch);
+                    });
+                } catch (error) {
+                    totals.errors.push(day.date + ' · සබැඳි ' + error.message);
+                }
+            }
+            async function deleteDays() {
+                const chosen = selection();
+                if (!chosen.length || !confirm([remove.textContent, chosen.map(day => day.date).join(', '),
+                    'මෙම දිනවල පෙන්වා ඇති Storage ගොනු සහ සබැඳි ඉවත් කරන්නද? මෙය ආපසු හැරවිය නොහැක.'].join('\n'))) return;
+                const totals = {deleted: 0, changed: 0, errors: []};
+                for (const day of chosen) {
+                    message.textContent = 'මකා දමමින්… ' + day.date;
+                    await removeDay(day, totals);
+                }
+                reset();
+                message.dataset.error = String(Boolean(totals.errors.length || totals.changed));
+                message.textContent = 'මකා දැමූ ගොනු ' + totals.deleted + '. ' +
+                    (totals.changed ? 'වෙනස් වූ නිසා මඟහැරිය ගොනු ' + totals.changed + '. ' : '') +
+                    (totals.errors.length ? 'දෝෂ ' + totals.errors.length + '. නැවත පරීක්ෂා කරන්න. ' + totals.errors[0] : 'පරීක්ෂාව අවසන්.');
+                await loadResultsManager();
+            }
+            document.getElementById('storageFind').onclick = () => run(search);
+            remove.onclick = () => run(deleteDays);
+        }
+        installStorageCleanup();
+
         function managerEsc(value) {
             return String(value ?? '').replace(/[&<>"']/g, m => ({
                 '&': '&amp;',
@@ -2781,7 +2956,7 @@ async function initCharts() {
                                 <div class="manager-meta">Document: ${managerEsc(item.docId)} &nbsp;•&nbsp; Storage: results/${managerEsc(item.dateStr)}/</div>
                             </div>
                             <button class="btn-danger btn-sm" onclick="deleteWholeResult(${inlineArgs(item.dateStr)})">
-                                <i class="fas fa-folder-minus"></i> Delete Result
+                                <i class="fas fa-folder-minus"></i> Delete files + Firestore document
                             </button>
                         </div>
                         <div class="manager-files">${files}</div>
@@ -3865,42 +4040,59 @@ function installDrawEditor() {
             Object.values(legacyIds).forEach(id => ids.add(id));
         }
         const matches = new Map();
+        const copies = db.collection('draw_results');
         function collect(doc) {
             if (!doc.exists) return;
             const data = doc.data();
             const date = data.draw_date || (data.drawDate?.toDate ? colomboDate(data.drawDate.toDate()) : '');
             if (from && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < from || date > to)) return;
-            matches.set(doc.ref.path, {doc, date, name: data.lotteryName || doc.ref.parent.parent.id});
+            const parent = doc.ref.parent.parent;
+            const parts = parent ? null : /^(.+)_(\d+)$/.exec(doc.id);
+            if (!parent && !parts) return;
+            const id = parent ? parent.id : parts[1];
+            if (ticket && !ids.has(id)) return;
+            const number = parent ? doc.id.replace(/^draw_(?=\d+$)/, '') : parts[2];
+            const key = JSON.stringify([id, number, date]);
+            if (!matches.has(key)) {
+                matches.set(key, {id, number, date, name: data.lotteryName || id, docs: []});
+            }
+            const group = matches.get(key);
+            if (!group.docs.some(item => item.ref.path === doc.ref.path)) group.docs.push(doc);
         }
+        async function collectRange(collection) {
+            const start = new Date(from + 'T00:00:00+05:30');
+            const end = new Date(to + 'T23:59:59.999+05:30');
+            const snapshots = await Promise.all([
+                collection.where('draw_date', '>=', from).where('draw_date', '<=', to).get(server),
+                collection.where('drawDate', '>=', start).where('drawDate', '<=', end).get(server)
+            ]);
+            snapshots.forEach(snapshot => snapshot.forEach(collect));
+        }
+        if (!draw) await collectRange(copies);
         const keys = [...ids];
         for (let i = 0; i < keys.length; i += 6) {
             await Promise.all(keys.slice(i, i + 6).map(async id => {
                 const draws = root.doc(id).collection('draws');
-                if (draw) {
-                    const docs = await Promise.all([draw, 'draw_' + draw].map(key => draws.doc(key).get(server)));
-                    docs.forEach(collect);
-                    return;
-                }
-                const start = new Date(from + 'T00:00:00+05:30');
-                const end = new Date(to + 'T23:59:59.999+05:30');
-                const snapshots = await Promise.all([
-                    draws.where('draw_date', '>=', from).where('draw_date', '<=', to).get(server),
-                    draws.where('drawDate', '>=', start).where('drawDate', '<=', end).get(server)
-                ]);
-                snapshots.forEach(snapshot => snapshot.forEach(collect));
+                if (!draw) return collectRange(draws);
+                const refs = [draws.doc(draw), draws.doc('draw_' + draw), copies.doc(id + '_' + draw)];
+                const docs = await Promise.all(refs.map(ref => ref.get(server)));
+                docs.forEach(collect);
             }));
         }
-        preview = [...matches.values()].sort((a, b) => a.date.localeCompare(b.date) || a.doc.ref.path.localeCompare(b.doc.ref.path));
+        preview = [...matches.values()].sort((a, b) => a.date.localeCompare(b.date) ||
+            a.id.localeCompare(b.id) || a.number.localeCompare(b.number, 'en', {numeric: true}));
         for (const row of preview) {
             const label = document.createElement('label');
             label.style.cssText = 'display:block;padding:10px 0;cursor:pointer;overflow-wrap:anywhere';
             row.box = document.createElement('input');
             row.box.type = 'checkbox';
-            label.append(row.box, ' ' + (row.date || 'දිනය නොමැත') + ' · ' + row.name + ' · ' + row.doc.ref.parent.parent.id + '/' + row.doc.id);
+            const sources = [...new Set(row.docs.map(doc => doc.ref.path.split('/')[0]))];
+            label.append(row.box, ' ' + (row.date || 'දිනය නොමැත') + ' · ' + row.name + ' · ' +
+                row.id + '/' + row.number + ' · ' + sources.join(' + ') + ' (' + row.docs.length + ')');
             rows.append(label);
         }
         field('cleanupPreview').hidden = !preview.length;
-        cleanupStatus('හමු වූ QR ප්‍රතිඵල ගණන ' + preview.length);
+        cleanupStatus('හමු වූ දිනුම් වාර ගණන ' + preview.length);
     }
 
     // Firestore maps are unordered. Array order and Firestore value types matter.
@@ -3922,7 +4114,11 @@ function installDrawEditor() {
         if (!chosen.length) return;
         const scope = cleanupLottery.selectedOptions[0].textContent;
         const period = value('cleanupFrom') ? value('cleanupFrom') + ' – ' + value('cleanupTo') : '';
-        const warning = [scope, period, 'QR ප්‍රතිඵල ' + chosen.length + ' ක් ස්ථිරවම මකන්නද?', 'මෙය ආපසු හැරවිය නොහැක.'].filter(Boolean).join('\n');
+        const documents = chosen.flatMap(row => row.docs);
+        const copies = documents.filter(doc => doc.ref.path.startsWith('draw_results/')).length;
+        const warning = [scope, period, 'තෝරාගත් වාර ' + chosen.length + ' ක ප්‍රතිඵල ස්ථිරවම මකන්නද?',
+            'lottery_results — ' + (documents.length - copies), 'draw_results — ' + copies,
+            'මෙය ආපසු හැරවිය නොහැක.'].filter(Boolean).join('\n');
         if (!confirm(warning)) return;
         let deleted = 0;
         let missing = 0;
@@ -3932,27 +4128,35 @@ function installDrawEditor() {
                 const batch = chosen.slice(i, i + 50);
                 cleanupStatus('මකා ඇත ' + deleted + ' / ' + chosen.length);
                 const result = await db.runTransaction(async tx => {
-                    const fresh = await Promise.all(batch.map(row => tx.get(row.doc.ref)));
-                    const unchanged = fresh.filter((doc, index) =>
-                        doc.exists && sameDrawValue(doc.data(), batch[index].doc.data()));
-                    unchanged.forEach(doc => tx.delete(doc.ref));
-                    return {
-                        deleted: unchanged.length,
-                        missing: fresh.filter(doc => !doc.exists).length
-                    };
+                    const groups = await Promise.all(batch.map(row =>
+                        Promise.all(row.docs.map(doc => tx.get(doc.ref)))));
+                    let deleted = 0;
+                    let missing = 0;
+                    groups.forEach((fresh, index) => {
+                        // Keep the entire draw if any reviewed copy was edited.
+                        if (fresh.some((doc, i) => doc.exists &&
+                            !sameDrawValue(doc.data(), batch[index].docs[i].data()))) return;
+                        const existing = fresh.filter(doc => doc.exists);
+                        if (!existing.length) {
+                            missing++;
+                            return;
+                        }
+                        existing.forEach(doc => tx.delete(doc.ref));
+                        deleted++;
+                    });
+                    return {deleted, missing};
                 });
-                // A transaction may retry. Count only its committed result.
                 deleted += result.deleted;
                 missing += result.missing;
                 changed += batch.length - result.deleted - result.missing;
-                if (loaded && batch.some(row => row.doc.ref.path === loaded.key)) clearLoaded();
+                if (loaded && batch.some(row => row.docs.some(doc => doc.ref.path === loaded.key))) clearLoaded();
             }
         } catch (error) {
             throw new Error('මකා දැමීම තහවුරු වූ ගණන ' + deleted + ' / ' + chosen.length + '. නැවත සොයන්න. ' + error.message);
         } finally {
             resetPreview();
         }
-        const summary = 'මකා දැමූ QR ප්‍රතිඵල ' + deleted + ' / ' + chosen.length + '.';
+        const summary = 'මකා දැමූ දිනුම් වාර ' + deleted + ' / ' + chosen.length + '.';
         cleanupStatus(summary + (missing ? ' දැනටමත් නොමැති ප්‍රතිඵල ' + missing + '.' : '') +
             (changed ? ' වෙනස් වී ඇති නිසා මඟහැරිය ප්‍රතිඵල ' + changed + '. නැවත සොයන්න.' : ''), changed > 0);
     }
