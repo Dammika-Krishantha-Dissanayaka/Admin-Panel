@@ -1666,6 +1666,29 @@
                         </div>
                         <p class="admin-status" id="qrDrawStatus" role="status" aria-live="polite"></p>
                     </div>
+                    <div class="chart-card" id="qrCleanup" style="margin-top:20px">
+                        <h3>පැරණි QR ප්‍රතිඵල මකා දැමීම</h3>
+                        <p class="admin-status">දින දෙකම ඇතුළත් වේ. දින වකවානුව නොදන්නේ නම් ලොතරැයිය සහ වාර අංකය පමණක් දෙන්න. මැකෙන්නේ lottery_results හි තෝරන ලද QR ප්‍රතිඵල පමණි. draw_results පිටපත් ඉතිරි වේ.</p>
+                        <div class="upload-date-row">
+                            <div class="input-field"><label for="cleanupLottery">ලොතරැයිය</label>
+                                <select id="cleanupLottery"><option value="">සියලුම ලොතරැයි</option></select>
+                            </div>
+                            <div class="input-field"><label for="cleanupDraw">වාර අංකය (විකල්ප)</label>
+                                <input id="cleanupDraw" inputmode="numeric" placeholder="2450">
+                            </div>
+                        </div>
+                        <div class="upload-date-row">
+                            <div class="input-field"><label for="cleanupFrom">ආරම්භක දිනය</label><input type="date" id="cleanupFrom"></div>
+                            <div class="input-field"><label for="cleanupTo">අවසන් දිනය</label><input type="date" id="cleanupTo"></div>
+                        </div>
+                        <button type="button" class="btn btn-primary" id="cleanupSearch">ප්‍රතිඵල සොයන්න</button>
+                        <p class="admin-status" role="status" id="cleanupStatus"></p>
+                        <div id="cleanupPreview" hidden>
+                            <label><input type="checkbox" id="cleanupAll"> සියල්ල තෝරන්න</label>
+                            <div id="cleanupRows" style="max-height:340px;overflow:auto;margin:12px 0"></div>
+                            <button type="button" class="btn btn-danger" id="cleanupDelete" disabled>තෝරාගත් ප්‍රතිඵල මකන්න</button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- JACKPOTS TAB -->
@@ -1733,7 +1756,6 @@
                             </div>
                             <span class="count-badge" id="superWinnerAgentStatus"><i class="fas fa-users"></i></span>
                         </div>
-
                         <div class="upload-date-row">
                             <div class="input-field">
                                 <label>ජයග්‍රාහකයාගේ නම</label>
@@ -3639,23 +3661,28 @@ function installDrawEditor() {
             select.replaceChildren(new Option('Select lottery', ''), ...[...tickets.values()].map(ticket =>
                 new Option(ticket.nameSinhala || ticket.name || ticket.id, ticket.id)));
             select.value = tickets.has(selection) ? selection : '';
+            const previous = cleanupLottery.value;
+            cleanupLottery.replaceChildren(new Option('සියලුම ලොතරැයි', ''), ...[...select.options].slice(1).map(option => option.cloneNode(true)));
+            cleanupLottery.value = tickets.has(previous) ? previous : '';
+            resetPreview();
             if (!select.value) clearLoaded();
             if (!field('qrDrawDate').value) field('qrDrawDate').value = colomboDate();
             updateLines();
         } catch (error) { status(`Lottery list could not be loaded: ${error.message}`, true); }
         finally { preparing = false; }
     }
-    async function run(action) {
+    async function run(action, report = status) {
         if (busy || preparing) return;
         busy = true;
         const controls = document.querySelectorAll('#qrResultsTab button, #qrResultsTab input, #qrResultsTab select, #qrResultsTab textarea');
         controls.forEach(control => { control.disabled = true; });
-        status('Working…');
+        if (report === status) report('Working…');
         try { await action(); }
-        catch (error) { status(error.message, true); }
+        catch (error) { report(error.message, true); }
         finally {
             busy = false;
             controls.forEach(control => { control.disabled = false; });
+            updateSelection();
         }
     }
     function context() {
@@ -3780,6 +3807,133 @@ function installDrawEditor() {
         field('qrDrawNo').value = '';
         status('Draw deleted.');
     });
+    const cleanupLottery = field('cleanupLottery');
+    const all = field('cleanupAll');
+    const remove = field('cleanupDelete');
+    const rows = field('cleanupRows');
+    let preview = [];
+    function cleanupStatus(message, error = false) {
+        field('cleanupStatus').textContent = message;
+        field('cleanupStatus').dataset.error = String(error);
+    }
+    function updateSelection() {
+        const count = preview.filter(row => row.box.checked).length;
+        all.checked = count > 0 && count === preview.length;
+        all.indeterminate = count > 0 && count < preview.length;
+        remove.disabled = !count || busy;
+        remove.textContent = 'තෝරාගත් ප්‍රතිඵල මකන්න (' + count + ')';
+    }
+    function resetPreview() {
+        preview = [];
+        rows.replaceChildren();
+        field('cleanupPreview').hidden = true;
+        cleanupStatus('');
+        updateSelection();
+    }
+    for (const id of ['cleanupLottery', 'cleanupDraw', 'cleanupFrom', 'cleanupTo']) {
+        field(id).addEventListener('input', resetPreview);
+    }
+    all.onchange = () => {
+        preview.forEach(row => { row.box.checked = all.checked; });
+        updateSelection();
+    };
+    rows.onchange = updateSelection;
+
+    async function findDraws() {
+        resetPreview();
+        const from = value('cleanupFrom');
+        const to = value('cleanupTo');
+        const draw = value('cleanupDraw');
+        const ticket = tickets.get(cleanupLottery.value);
+        if (!tickets.size) throw new Error('ලොතරැයි ලැයිස්තුව නැවත විවෘත කරන්න.');
+        if (draw && (!ticket || !/^\d+$/.test(draw))) {
+            throw new Error('ලොතරැයියක් තෝරා නිවැරදි වාර අංකයක් දෙන්න.');
+        }
+        if ((!draw || from || to) && (!from || !to || from > to)) {
+            throw new Error('නිවැරදි ආරම්භක දිනයක් සහ අවසන් දිනයක් තෝරන්න.');
+        }
+        cleanupStatus('ප්‍රතිඵල සොයමින්…');
+        const root = db.collection('lottery_results');
+        const ids = new Set();
+        for (const item of ticket ? [ticket] : tickets.values()) {
+            ids.add(identifier(item, item.id));
+            ids.add(item.id);
+        }
+        const server = {source: 'server'};
+        if (!ticket) {
+            (await root.get(server)).forEach(doc => ids.add(doc.id));
+            Object.values(legacyIds).forEach(id => ids.add(id));
+        }
+        const matches = new Map();
+        function collect(doc) {
+            if (!doc.exists) return;
+            const data = doc.data();
+            const date = data.draw_date || (data.drawDate?.toDate ? colomboDate(data.drawDate.toDate()) : '');
+            if (from && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < from || date > to)) return;
+            matches.set(doc.ref.path, {doc, date, name: data.lotteryName || doc.ref.parent.parent.id});
+        }
+        const keys = [...ids];
+        for (let i = 0; i < keys.length; i += 6) {
+            await Promise.all(keys.slice(i, i + 6).map(async id => {
+                const draws = root.doc(id).collection('draws');
+                if (draw) {
+                    const docs = await Promise.all([draw, 'draw_' + draw].map(key => draws.doc(key).get(server)));
+                    docs.forEach(collect);
+                    return;
+                }
+                const start = new Date(from + 'T00:00:00+05:30');
+                const end = new Date(to + 'T23:59:59.999+05:30');
+                const snapshots = await Promise.all([
+                    draws.where('draw_date', '>=', from).where('draw_date', '<=', to).get(server),
+                    draws.where('drawDate', '>=', start).where('drawDate', '<=', end).get(server)
+                ]);
+                snapshots.forEach(snapshot => snapshot.forEach(collect));
+            }));
+        }
+        preview = [...matches.values()].sort((a, b) => a.date.localeCompare(b.date) || a.doc.ref.path.localeCompare(b.doc.ref.path));
+        for (const row of preview) {
+            const label = document.createElement('label');
+            label.style.cssText = 'display:block;padding:10px 0;cursor:pointer;overflow-wrap:anywhere';
+            row.box = document.createElement('input');
+            row.box.type = 'checkbox';
+            label.append(row.box, ' ' + (row.date || 'දිනය නොමැත') + ' · ' + row.name + ' · ' + row.doc.ref.parent.parent.id + '/' + row.doc.id);
+            rows.append(label);
+        }
+        field('cleanupPreview').hidden = !preview.length;
+        cleanupStatus('හමු වූ QR ප්‍රතිඵල ගණන ' + preview.length);
+    }
+
+    async function deleteSelection() {
+        const chosen = preview.filter(row => row.box.checked);
+        if (!chosen.length) return;
+        const scope = cleanupLottery.selectedOptions[0].textContent;
+        const period = value('cleanupFrom') ? value('cleanupFrom') + ' – ' + value('cleanupTo') : '';
+        const warning = [scope, period, 'QR ප්‍රතිඵල ' + chosen.length + ' ක් ස්ථිරවම මකන්නද?', 'මෙය ආපසු හැරවිය නොහැක.'].filter(Boolean).join('\n');
+        if (!confirm(warning)) return;
+        let deleted = 0;
+        try {
+            for (let i = 0; i < chosen.length; i += 50) {
+                const batch = chosen.slice(i, i + 50);
+                cleanupStatus('මකා ඇත ' + deleted + ' / ' + chosen.length);
+                await db.runTransaction(async tx => {
+                    const fresh = await Promise.all(batch.map(row => tx.get(row.doc.ref)));
+                    if (fresh.some((doc, index) => !doc.exists || revision([doc]) !== revision([batch[index].doc]))) {
+                        throw new Error('ප්‍රතිඵල වෙනස් වී ඇත.');
+                    }
+                    fresh.forEach(doc => tx.delete(doc.ref));
+                });
+                deleted += batch.length;
+                if (loaded && batch.some(row => row.doc.ref.path === loaded.key)) clearLoaded();
+            }
+        } catch (error) {
+            throw new Error('මකා දැමීම තහවුරු වූ ගණන ' + deleted + ' / ' + chosen.length + '. නැවත සොයන්න. ' + error.message);
+        } finally {
+            resetPreview();
+        }
+        cleanupStatus('QR ප්‍රතිඵල ' + deleted + ' ක් මකා දැමුවා.');
+    }
+    field('cleanupSearch').onclick = () => run(findDraws, cleanupStatus);
+    remove.onclick = () => run(deleteSelection, cleanupStatus);
     return {load, identifier};
 }
 
