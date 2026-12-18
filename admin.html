@@ -3903,6 +3903,20 @@ function installDrawEditor() {
         cleanupStatus('හමු වූ QR ප්‍රතිඵල ගණන ' + preview.length);
     }
 
+    // Firestore maps are unordered. Array order and Firestore value types matter.
+    function sameDrawValue(left, right) {
+        if (Object.is(left, right)) return true;
+        if (!left || !right || typeof left !== 'object' || typeof right !== 'object') return false;
+        if (Object.getPrototypeOf(left) !== Object.getPrototypeOf(right)) return false;
+        if (typeof left.isEqual === 'function') return left.isEqual(right);
+        if (Array.isArray(left)) {
+            return left.length === right.length && left.every((item, i) => sameDrawValue(item, right[i]));
+        }
+        const keys = Object.keys(left);
+        return keys.length === Object.keys(right).length && keys.every(key =>
+            Object.prototype.hasOwnProperty.call(right, key) && sameDrawValue(left[key], right[key]));
+    }
+
     async function deleteSelection() {
         const chosen = preview.filter(row => row.box.checked);
         if (!chosen.length) return;
@@ -3911,18 +3925,26 @@ function installDrawEditor() {
         const warning = [scope, period, 'QR ප්‍රතිඵල ' + chosen.length + ' ක් ස්ථිරවම මකන්නද?', 'මෙය ආපසු හැරවිය නොහැක.'].filter(Boolean).join('\n');
         if (!confirm(warning)) return;
         let deleted = 0;
+        let missing = 0;
+        let changed = 0;
         try {
             for (let i = 0; i < chosen.length; i += 50) {
                 const batch = chosen.slice(i, i + 50);
                 cleanupStatus('මකා ඇත ' + deleted + ' / ' + chosen.length);
-                await db.runTransaction(async tx => {
+                const result = await db.runTransaction(async tx => {
                     const fresh = await Promise.all(batch.map(row => tx.get(row.doc.ref)));
-                    if (fresh.some((doc, index) => !doc.exists || revision([doc]) !== revision([batch[index].doc]))) {
-                        throw new Error('ප්‍රතිඵල වෙනස් වී ඇත.');
-                    }
-                    fresh.forEach(doc => tx.delete(doc.ref));
+                    const unchanged = fresh.filter((doc, index) =>
+                        doc.exists && sameDrawValue(doc.data(), batch[index].doc.data()));
+                    unchanged.forEach(doc => tx.delete(doc.ref));
+                    return {
+                        deleted: unchanged.length,
+                        missing: fresh.filter(doc => !doc.exists).length
+                    };
                 });
-                deleted += batch.length;
+                // A transaction may retry. Count only its committed result.
+                deleted += result.deleted;
+                missing += result.missing;
+                changed += batch.length - result.deleted - result.missing;
                 if (loaded && batch.some(row => row.doc.ref.path === loaded.key)) clearLoaded();
             }
         } catch (error) {
@@ -3930,7 +3952,9 @@ function installDrawEditor() {
         } finally {
             resetPreview();
         }
-        cleanupStatus('QR ප්‍රතිඵල ' + deleted + ' ක් මකා දැමුවා.');
+        const summary = 'මකා දැමූ QR ප්‍රතිඵල ' + deleted + ' / ' + chosen.length + '.';
+        cleanupStatus(summary + (missing ? ' දැනටමත් නොමැති ප්‍රතිඵල ' + missing + '.' : '') +
+            (changed ? ' වෙනස් වී ඇති නිසා මඟහැරිය ප්‍රතිඵල ' + changed + '. නැවත සොයන්න.' : ''), changed > 0);
     }
     field('cleanupSearch').onclick = () => run(findDraws, cleanupStatus);
     remove.onclick = () => run(deleteSelection, cleanupStatus);
